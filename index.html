@@ -1,261 +1,85 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GREATESTDEV LLP, Singapore Mobile Game Studio</title>
-  <meta name="description" content="Official website of GREATESTDEV LLP (UEN T26LL1299C), a Singapore mobile game studio building fast 3D Android arcade games.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chivo:wght@400;700;900&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <title>GreatestDev | Singapore game studio</title>
+  <meta name="description" content="GreatestDev is an independent studio in Singapore making 3D arcade games for Android.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a class="wordmark" href="./">GREATESTDEV LLP</a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#games">Games</a></li>
-          <li><a href="#studio">Studio</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a class="btn btn--compact" href="mailto:support@greatestdev.dev">Support</a></li>
-        </ul>
-      </nav>
-    </div>
+<body id="top">
+  <header>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><path fill="#1B4FD8" fill-rule="evenodd" d="M5 5H15V10H6L5 11V21L6 22H10V18H8V14H15V27H5L0 22V10ZM17 5H26L32 11V21L26 27H17ZM22 10V22H24L27 19V13L24 10Z"/></svg>
+      GreatestDev
+    </a>
+    <nav aria-label="Main">
+      <a href="#games">Games</a>
+      <a href="#studio">Studio</a>
+      <a href="#support">Support</a>
+    </nav>
   </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">Fast 3D mobile games</h1>
-          <p class="lead">Singapore studio building tactile one-thumb Android arcade games at 60 FPS.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#games">See our games</a>
-            <a class="btn btn--secondary" href="#studio">Company info</a>
-          </div>
-        </div>
-
-        <div class="hero-stage crt" aria-label="Featured studio titles">
-          <div class="stage-tabs" role="tablist" aria-label="Select a game">
-            <button class="stage-tab" type="button" role="tab" id="tab-reel" aria-selected="true" aria-controls="panel-reel">Reel Giants!</button>
-            <button class="stage-tab" type="button" role="tab" id="tab-cosmic" aria-selected="false" aria-controls="panel-cosmic">Cosmic Punch!</button>
-            <button class="stage-tab" type="button" role="tab" id="tab-wings" aria-selected="false" aria-controls="panel-wings">Grow Wings!</button>
-          </div>
-
-          <div class="stage-panel" role="tabpanel" id="panel-reel" aria-labelledby="tab-reel">
-            <figure class="stage-art">
-              <img src="./assets/reel-giants-icon.webp" alt="Reel Giants arcade fishing game icon" width="512" height="512">
-            </figure>
-            <div class="stage-meta">
-              <h2>Reel Giants!</h2>
-              <p>Cast with one thumb, hook giant mutant fish, and stack your trophy aquarium across four islands.</p>
-            </div>
-          </div>
-
-          <div class="stage-panel" role="tabpanel" id="panel-cosmic" aria-labelledby="tab-cosmic" hidden>
-            <figure class="stage-art">
-              <img src="./assets/cosmic-punch-icon.webp" alt="Cosmic Punch planet smashing game icon" width="512" height="512">
-            </figure>
-            <div class="stage-meta">
-              <h2>Cosmic Punch!</h2>
-              <p>Smash planets in quick rounds, trigger giant boss waves, and upgrade your punch power.</p>
-            </div>
-          </div>
-
-          <div class="stage-panel" role="tabpanel" id="panel-wings" aria-labelledby="tab-wings" hidden>
-            <figure class="stage-art">
-              <img src="./assets/grow-wings.webp" alt="Grow Wings dragon flight game icon" width="512" height="512">
-            </figure>
-            <div class="stage-meta">
-              <h2>Grow Wings!</h2>
-              <p>Collect wings, hatch rare dragon companions, and soar across bright 3D sky islands.</p>
-            </div>
-          </div>
-        </div>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <h1 id="headline">We make 3D arcade games for Android.</h1>
+        <p>Independent mobile game studio in Singapore.</p>
+        <a class="action" href="#games">See the games</a>
+      </div>
+      <div class="art">
+        <a href="#reel-giants"><img src="assets/reel-giants-icon.webp" alt="Reel Giants!"></a>
+        <a href="#grow-wings"><img src="assets/grow-wings.webp" alt="Grow Wings!"></a>
+        <a href="#cosmic-punch"><img src="assets/cosmic-punch-icon.webp" alt="Cosmic Punch!"></a>
       </div>
     </section>
-
-    <section class="score-band" aria-label="Studio standards">
-      <div class="container score-grid">
-        <div class="score-item">
-          <div class="score-figure">60</div>
-          <div class="score-label">FPS target on Android phones</div>
+    <section id="games" aria-labelledby="catalog">
+      <h2 id="catalog">Featured games</h2>
+      <article id="reel-giants">
+        <img src="assets/reel-giants-icon.webp" alt="A crowned shark bursting out of the water">
+        <div>
+          <h3>Reel Giants!</h3>
+          <p>Cast your line and hold to reel in a giant fish. Bring your biggest catches home to your aquarium.</p>
         </div>
-        <div class="score-item">
-          <div class="score-figure">3+</div>
-          <div class="score-label">Everyone-rated family arcade design</div>
+        <span>In development</span>
+      </article>
+      <article id="grow-wings">
+        <img src="assets/grow-wings.webp" alt="A winged adventurer and a blue dragon above floating islands">
+        <div>
+          <h3>Grow Wings!</h3>
+          <p>Glide between floating islands and collect pets along the way. Grow your wings to fly farther on each trip.</p>
         </div>
-        <div class="score-item">
-          <div class="score-figure">SG</div>
-          <div class="score-label">Registered Singapore LLP</div>
+        <span>In development</span>
+      </article>
+      <article id="cosmic-punch">
+        <img src="assets/cosmic-punch-icon.webp" alt="A gauntlet punching through a planet">
+        <div>
+          <h3>Cosmic Punch!</h3>
+          <p>Train on a punching bag in orbit, then punch through a planet’s crust. Use the ore inside to upgrade your gauntlet.</p>
         </div>
-      </div>
+        <span>In development</span>
+      </article>
     </section>
-
-    <section class="section" id="games" aria-labelledby="games-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="games-title">Games in development</h2>
-          <p>Built in Godot 4 for quick sessions, instant touch feedback, and clean offline play.</p>
-        </div>
-
-        <div class="games-grid">
-          <article class="game-well">
-            <figure class="game-media">
-              <img src="./assets/reel-giants.webp" alt="Reel Giants gameplay showcase" width="304" height="540" loading="lazy">
-            </figure>
-            <div class="game-body">
-              <span class="game-platform">Android, Godot 4</span>
-              <h3>Reel Giants: Catch Giant Fish!</h3>
-              <p>Tap and hold to reel giant bosses, trigger mega hauls, and grow a live aquarium.</p>
-            </div>
-          </article>
-
-          <article class="game-well">
-            <figure class="game-media">
-              <img src="./assets/cosmic-punch.webp" alt="Cosmic Punch gameplay showcase" width="304" height="540" loading="lazy">
-            </figure>
-            <div class="game-body">
-              <span class="game-platform">Android, Godot 4</span>
-              <h3>Cosmic Punch: Destroy Planets!</h3>
-              <p>Direct-touch planet smashing built around rapid combos and giant boss encounters.</p>
-            </div>
-          </article>
-
-          <article class="game-well">
-            <figure class="game-media">
-              <img src="./assets/grow-wings.webp" alt="Grow Wings game artwork" width="512" height="512" loading="lazy">
-            </figure>
-            <div class="game-body">
-              <span class="game-platform">Android, Godot 4</span>
-              <h3>Grow Wings!</h3>
-              <p>Evolve wings from tiny to mega, collect sky pets, and glide through floating worlds.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="studio" aria-labelledby="studio-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="studio-title">Studio and verification</h2>
-          <p>Official company details for Google Play, partners, and player support.</p>
-        </div>
-
-        <div class="two-player">
-          <div class="player-well player-well--ember">
-            <h3>How we build</h3>
-            <dl class="spec-list">
-              <div class="spec-row">
-                <dt>Controls</dt>
-                <dd>One-thumb direct touch with instant visual and haptic feedback</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Engine</dt>
-                <dd>Godot 4 native Android builds under 50 MB</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Safety</dt>
-                <dd>Neutral age routing and Everyone 3+ compliant design</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Play mode</dt>
-                <dd>Offline-friendly core gameplay with optional cloud support</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="player-well player-well--acid">
-            <h3>Company registration</h3>
-            <dl class="spec-list">
-              <div class="spec-row">
-                <dt>Legal name</dt>
-                <dd>GreatestDev LLP</dd>
-              </div>
-              <div class="spec-row">
-                <dt>UEN</dt>
-                <dd>T26LL1299C</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Address</dt>
-                <dd>#11-22 Paya Lebar Square, Singapore</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Support email</dt>
-                <dd><a href="mailto:support@greatestdev.dev">support@greatestdev.dev</a></dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="contact-title">Support and legal</h2>
-          <p>Reach the studio directly for player help, privacy requests, or publisher verification.</p>
-        </div>
-
-        <div class="menu-list">
-          <a class="menu-row" href="mailto:support@greatestdev.dev">
-            <strong>Player and partner support</strong>
-            <span>support@greatestdev.dev</span>
-            <span class="menu-action">Send email</span>
-          </a>
-          <a class="menu-row" href="https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html">
-            <strong>Privacy policy</strong>
-            <span>Data safety, age routing, and deletion requests</span>
-            <span class="menu-action">Read policy</span>
-          </a>
-          <a class="menu-row" href="./app-ads.txt">
-            <strong>Authorized ad sellers</strong>
-            <span>Google AdMob app-ads.txt verification record</span>
-            <span class="menu-action">View record</span>
-          </a>
-        </div>
-      </div>
+    <section id="studio">
+      <h2>Studio</h2>
+      <p>We design games you can play with one thumb. Each starts with a single gesture, like holding a fishing line taut.</p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-mast">
-      <div class="footer-wordmark">GREATESTDEV LLP</div>
-      <div class="footer-bar">
-        <ul class="footer-links">
-          <li><a href="#games">Games</a></li>
-          <li><a href="#studio">Studio</a></li>
-          <li><a href="https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html">Privacy policy</a></li>
-          <li><a href="./app-ads.txt">app-ads.txt</a></li>
-          <li><a href="mailto:support@greatestdev.dev">support@greatestdev.dev</a></li>
-        </ul>
-        <p class="footer-legal">Copyright 2026 GREATESTDEV LLP, Singapore (UEN T26LL1299C).</p>
-      </div>
+  <footer>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><path fill="#1B4FD8" fill-rule="evenodd" d="M5 5H15V10H6L5 11V21L6 22H10V18H8V14H15V27H5L0 22V10ZM17 5H26L32 11V21L26 27H17ZM22 10V22H24L27 19V13L24 10Z"/></svg>
+      GreatestDev
+    </a>
+    <div>
+      <strong>GREATESTDEV LLP</strong>
+      <p>UEN T26LL1299C<br>#11-22 Paya Lebar Square, Singapore</p>
     </div>
+    <div id="support">
+      <h2>Player support</h2>
+      <a href="mailto:support@greatestdev.dev">support@greatestdev.dev</a>
+    </div>
+    <a href="https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html">Privacy policy</a>
   </footer>
-
-  <script>
-    (() => {
-      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
-      const activate = (tab) => {
-        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-        panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
-      };
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => activate(tab));
-        tab.addEventListener('keydown', (e) => {
-          const i = tabs.indexOf(tab);
-          if (e.key === 'ArrowRight') { tabs[(i + 1) % tabs.length].focus(); activate(tabs[(i + 1) % tabs.length]); }
-          if (e.key === 'ArrowLeft') { tabs[(i - 1 + tabs.length) % tabs.length].focus(); activate(tabs[(i - 1 + tabs.length) % tabs.length]); }
-        });
-      });
-    })();
-  </script>
 </body>
 </html>
