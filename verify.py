@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parent
 output = Path(argv[1]) if len(argv) > 1 else Path(r"C:\Users\josh\.gemini\antigravity\brain\633f1392-367d-42a6-be34-2ad0ca70ab52\scratch")
 expected = {
     "CNAME": "greatestdev.dev",
-    "app-ads.txt": "google.com, pub-1113719484918726, DIRECT, f08c47fec0942fa0",
+    "app-ads.txt": "google.com, pub-6583116788305523, DIRECT, f08c47fec0942fa0",
 }
 privacy = "https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html"
 email = "support@greatestdev.dev"

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mega Press: Crush Everything! — Early Prototype | GreatestDev</title>
+  <meta name="description" content="Early prototype preview for Mega Press: Crush Everything! — a 1-thumb hydraulic press physics arcade game for Android.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .proto { padding-block: clamp(40px, 6vw, 76px); max-width: 780px; }
+    .badge { display: inline-block; padding: 6px 12px; border: 1px solid var(--signal); border-radius: 999px; color: var(--signal); font-weight: 700; font-size: .875rem; margin-bottom: 20px; }
+    .proto h1 { font-size: clamp(36px, 6vw, 68px); margin-bottom: 18px; }
+    .lead { font-size: clamp(17px, 1.8vw, 22px); margin-bottom: 28px; max-width: 56ch; }
+    .points { display: grid; gap: 12px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+    .points p { color: var(--ink); font-weight: 500; }
+    .poll { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .vote { cursor: pointer; border: 0; font: inherit; font-weight: 600; font-size: 1rem; padding: 14px 24px; border-radius: 8px; background: var(--signal); color: var(--paper); }
+    .vote.alt { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+    .vote:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .status { min-height: 1.5em; font-weight: 600; color: var(--signal); margin-bottom: 20px; }
+    .note { font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><path fill="#1B4FD8" fill-rule="evenodd" d="M5 5H15V10H6L5 11V21L6 22H10V18H8V14H15V27H5L0 22V10ZM17 5H26L32 11V21L26 27H17ZM22 10V22H24L27 19V13L24 10Z"/></svg>
+      GreatestDev
+    </a>
+    <nav aria-label="Main"><a href="../#games">All games</a><a href="../#support">Support</a></nav>
+  </header>
+  <main class="proto">
+    <span class="badge">Early Prototype · Coming Soon to Android</span>
+    <h1>Mega Press: Crush Everything!</h1>
+    <p class="lead">Hold your thumb to drop a giant steel hydraulic ram, ride the pressure gauge into the gold redline zone, and pancake-smash safes, gems, and mega props into flying shards.</p>
+    <div class="points">
+      <p>• Instant 1-thumb hydraulic crush loop with Overpressure Jackpots.</p>
+      <p>• Upgrade your ram tonnage, anvil plates &amp; gold shatter multipliers.</p>
+      <p>• Offline Android play, 60 FPS target, free to play.</p>
+    </div>
+    <div class="poll">
+      <button class="vote" type="button" data-choice="play_android">Yes — I'd play this on Android!</button>
+      <button class="vote alt" type="button" data-choice="notify_launch">Notify me when it launches</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="note">This is an early concept preview by GREATESTDEV LLP to decide which game we build next. No download is live yet. <a href="mailto:support@greatestdev.dev?subject=Notify%20me%3A%20Mega%20Press">Email support@greatestdev.dev</a> · <a href="https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html">Privacy Policy</a></p>
+  </main>
+  <script>
+    const key = 'gd_proto_mega_press';
+    const status = document.getElementById('status');
+    const saved = localStorage.getItem(key);
+    if (saved) status.textContent = 'Vote recorded — thank you for helping us pick our next Android game!';
+    document.querySelectorAll('.vote').forEach(btn => btn.addEventListener('click', () => {
+      localStorage.setItem(key, btn.dataset.choice + '|' + location.search);
+      status.textContent = btn.dataset.choice === 'notify_launch'
+        ? 'Thanks! Tap the email link below if you want a launch ping when Mega Press goes live.'
+        : 'Vote recorded — thank you for helping us pick our next Android game!';
+    }));
+  </script>
+</body>
+</html>
