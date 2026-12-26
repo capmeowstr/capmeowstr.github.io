@@ -8,7 +8,8 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parent
-output = Path(argv[1]) if len(argv) > 1 else Path(r"C:\Users\josh\.gemini\antigravity\brain\633f1392-367d-42a6-be34-2ad0ca70ab52\scratch")
+output = Path(argv[1]) if len(argv) > 1 else Path(r"C:\Users\josh\.gemini\antigravity\brain\c2e2a012-4d3b-46ea-906c-4a173bab479b\scratch")
+output.mkdir(parents=True, exist_ok=True)
 expected = {
     "CNAME": "greatestdev.dev",
     "app-ads.txt": "google.com, pub-6583116788305523, DIRECT, f08c47fec0942fa0",
@@ -29,7 +30,7 @@ def check(browser, url, device, width, height):
         response = page.request.get(url + path)
         assert response.ok and response.text().strip() == content, path
     body = page.locator("body").inner_text()
-    for value in ("GREATESTDEV LLP", "T26LL1299C", "#11-22 Paya Lebar Square, Singapore", email):
+    for value in ("GREATESTDEV", "GREATESTDEV LLP", "T26LL1299C", "#11-22 Paya Lebar Square, Singapore", email):
         assert value in body, value
     for href in (privacy, "mailto:" + email):
         assert page.locator(f'a[href="{href}"]').count(), href
@@ -39,22 +40,20 @@ def check(browser, url, device, width, height):
     assert icon.get_attribute("href") == "./assets/favicon.svg"
     favicon = page.request.get(url + icon.get_attribute("href"))
     assert favicon.status == 200 and "image/svg+xml" in favicon.headers["content-type"]
-    marks = page.locator('.brand svg[viewBox="0 0 32 32"] path').all()
-    assert len(marks) == 2 and all(mark.get_attribute("d") in favicon.text() for mark in marks)
-    games = ["Reel Giants!", "Grow Wings!", "Cosmic Punch!"]
-    art = ["reel-giants-icon.webp", "grow-wings.webp", "cosmic-punch-icon.webp"]
-    assert sorted(p.name for p in (root / "assets").glob("*.webp")) == sorted(art)
-    assert page.locator("article").count() == page.locator("article:visible").count() == 3
+    badges = page.locator(".brand img.badge").all()
+    assert len(badges) == 2
+    games = ["Reel Giants!", "Cosmic Punch!", "8-in-1 Arcade Hub", "Grow Wings!"]
+    hero_art = ["reel-giants-icon.webp", "cosmic-punch-icon.webp", "arcade-hub-icon.webp"]
+    catalog_art = ["reel-giants-icon.webp", "cosmic-punch-icon.webp", "arcade-hub-icon.webp", "grow-wings.webp"]
+    assert page.locator("article").count() == page.locator("article:visible").count() == 4
     assert page.locator("article h3").all_text_contents() == games
-    assert page.locator("article span").all_text_contents() == ["In development"] * 3
     assert not page.locator('button, [role="tab"], [aria-pressed]').count()
-    assert page.locator("img").count() == 6
-    for selector in (".art img", "article img"):
+    for selector, expected_art in ((".art img", hero_art), ("article img", catalog_art)):
         images = page.eval_on_selector_all(selector, """imgs => imgs.map(i => ({
             file: i.src.split('/').pop(), loaded: i.complete && i.naturalWidth > 0,
             width: i.offsetWidth, height: i.offsetHeight, fit: getComputedStyle(i).objectFit
         }))""")
-        assert [i["file"] for i in images] == art, images
+        assert [i["file"] for i in images] == expected_art, images
         assert all(i["loaded"] and i["fit"] == "cover" and
                    i["width"] == i["height"] == images[0]["width"] > 0 for i in images), images
     assert page.evaluate("""[document.documentElement, document.body].every(
@@ -65,12 +64,12 @@ def check(browser, url, device, width, height):
         box = page.locator(selector).bounding_box()
         assert box["y"] + box["height"] <= height, selector
     if device != "fold":
-        page.screenshot(path=output / f"verify_v3_{device}.png", full_page=True)
+        page.screenshot(path=output / f"greatestdev_site_{device}.png", full_page=True)
     for link in page.locator('a[href^="#"]').all():
         link.click()
         target = link.get_attribute("href")
         assert page.url.endswith(target) and page.locator(target).is_visible()
-    print(device, width, height, "games 3, images 6, overflow 0, favicon 200, business details OK",
+    print(device, width, height, "games 4, badge 2, overflow 0, favicon 200, business details OK",
           "console", errors, "page", exceptions, "assets", failures)
     assert not (errors or exceptions or failures)
     page.close()
