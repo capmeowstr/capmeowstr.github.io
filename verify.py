@@ -32,6 +32,7 @@ def check(browser, url, device, width, height):
     body = page.locator("body").inner_text()
     for value in ("GREATESTDEV", "GREATESTDEV LLP", "T26LL1299C", "#11-22 Paya Lebar Square, Singapore", email):
         assert value in body, value
+    assert "Grow Wings" not in body, "Parked Grow Wings must not appear on live site"
     for href in (privacy, "mailto:" + email):
         assert page.locator(f'a[href="{href}"]').count(), href
     page.evaluate("document.fonts.ready")
@@ -42,18 +43,17 @@ def check(browser, url, device, width, height):
     assert favicon.status == 200 and "image/svg+xml" in favicon.headers["content-type"]
     badges = page.locator(".brand img.badge").all()
     assert len(badges) == 2
-    games = ["Reel Giants!", "Cosmic Punch!", "8-in-1 Arcade Hub", "Grow Wings!"]
-    hero_art = ["reel-giants-icon.webp", "cosmic-punch-icon.webp", "arcade-hub-icon.webp"]
-    catalog_art = ["reel-giants-icon.webp", "cosmic-punch-icon.webp", "arcade-hub-icon.webp", "grow-wings.webp"]
-    assert page.locator("article").count() == page.locator("article:visible").count() == 4
+    games = ["Reel Giants!", "Cosmic Punch!", "8-in-1 Arcade Hub"]
+    art = ["reel-giants-icon.webp", "cosmic-punch-icon.webp", "arcade-hub-icon.webp"]
+    assert page.locator("article").count() == page.locator("article:visible").count() == 3
     assert page.locator("article h3").all_text_contents() == games
     assert not page.locator('button, [role="tab"], [aria-pressed]').count()
-    for selector, expected_art in ((".art img", hero_art), ("article img", catalog_art)):
+    for selector in (".art img", "article img"):
         images = page.eval_on_selector_all(selector, """imgs => imgs.map(i => ({
             file: i.src.split('/').pop(), loaded: i.complete && i.naturalWidth > 0,
             width: i.offsetWidth, height: i.offsetHeight, fit: getComputedStyle(i).objectFit
         }))""")
-        assert [i["file"] for i in images] == expected_art, images
+        assert [i["file"] for i in images] == art, images
         assert all(i["loaded"] and i["fit"] == "cover" and
                    i["width"] == i["height"] == images[0]["width"] > 0 for i in images), images
     assert page.evaluate("""[document.documentElement, document.body].every(
@@ -69,7 +69,7 @@ def check(browser, url, device, width, height):
         link.click()
         target = link.get_attribute("href")
         assert page.url.endswith(target) and page.locator(target).is_visible()
-    print(device, width, height, "games 4, badge 2, overflow 0, favicon 200, business details OK",
+    print(device, width, height, "games 3, badge 2, overflow 0, favicon 200, no Grow Wings, business details OK",
           "console", errors, "page", exceptions, "assets", failures)
     assert not (errors or exceptions or failures)
     page.close()
