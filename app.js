@@ -18,8 +18,8 @@
         { k: "Ads", v: "Zero forced" }
       ],
       shots: [
-        { src: "assets/games/reel-giants-1.webp", alt: "Reel Giants! giant shark boss breaching out of sunlit ocean" },
-        { src: "assets/games/reel-giants-2.webp", alt: "Reel Giants! Rift World boss battle gameplay" }
+        { src: "assets/games/reel-giants-1.webp", alt: "Reel Giants! Galaxy Celestial Leviathan erupting in white lightning" },
+        { src: "assets/games/reel-giants-2.webp", alt: "Reel Giants! 41,206 kg Celestial Leviathan victory hoist" }
       ]
     },
     {
@@ -38,8 +38,8 @@
         { k: "Ads", v: "Zero forced" }
       ],
       shots: [
-        { src: "assets/games/cosmic-punch-1.webp", alt: "Cosmic Punch! cracking a glowing moon in orbit" },
-        { src: "assets/games/cosmic-punch-2.webp", alt: "Cosmic Punch! Giant Mode smash" }
+        { src: "assets/games/cosmic-punch-1.webp", alt: "Cosmic Punch! slow-motion planet shatter explosion" },
+        { src: "assets/games/cosmic-punch-2.webp", alt: "Cosmic Punch! glowing crystal core exposed" }
       ]
     },
     {
@@ -59,7 +59,7 @@
       ],
       shots: [
         { src: "assets/games/the-forge-1.webp", alt: "The Forge mythic Emberguard Katana reveal" },
-        { src: "assets/games/the-forge-2.webp", alt: "The Forge pouring molten metal into blade mold" }
+        { src: "assets/games/the-forge-2.webp", alt: "The Forge lava arena lightning boss battle" }
       ]
     },
     {
@@ -78,8 +78,8 @@
         { k: "Ads", v: "Zero forced" }
       ],
       shots: [
-        { src: "assets/games/mine-dungeons-2.webp", alt: "Mine Dungeons isometric dungeon raid combat" },
-        { src: "assets/games/mine-dungeons-1.webp", alt: "Mine Dungeons lava foundry boss arena" }
+        { src: "assets/games/mine-dungeons-2.webp", alt: "Mine Dungeons radiant sun-golem boss Pharos" },
+        { src: "assets/games/mine-dungeons-1.webp", alt: "Mine Dungeons isometric dungeon raid combat" }
       ]
     },
     {
@@ -98,8 +98,8 @@
         { k: "Ads", v: "Zero forced" }
       ],
       shots: [
-        { src: "assets/games/god-mode-1.webp", alt: "God Mode Offline Bot FPS noir arena combat" },
-        { src: "assets/games/god-mode-2.webp", alt: "God Mode Offline Bot FPS key artwork" }
+        { src: "assets/games/god-mode-1.webp", alt: "God Mode Offline Bot FPS boss arena double kill" },
+        { src: "assets/games/god-mode-2.webp", alt: "God Mode Offline Bot FPS rooftop Boss Rush firefight" }
       ]
     },
     {
