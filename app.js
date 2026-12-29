@@ -3,112 +3,101 @@
 
   var GAMES = [
     {
-      id: "reel-giants",
-      code: "CH 01 / 06",
+      num: "01 / 06",
+      meta: "Everyone 3+ / Launch RC",
       title: "Reel Giants!",
-      rating: "Everyone 3+",
-      status: "Launch RC",
-      pitch: "Cast your giant net, hold to reel in colossal island bosses, and stock a walkable 3D Mega-Tank Aquarium offline.",
+      hook: "Giant fish. Walkable 3D tank.",
+      accent: "#FFD43B",
       shots: [
-        { src: "assets/games/reel-giants-1.webp", alt: "Reel Giants! giant golden-crowned shark breaching out of sunlit ocean" },
-        { src: "assets/games/reel-giants-2.webp", alt: "Reel Giants! Rift World boss catch gameplay" }
+        { src: "assets/games/reel-giants-1.webp", alt: "Reel Giants! giant shark boss breach" },
+        { src: "assets/games/reel-giants-2.webp", alt: "Reel Giants! Rift World gameplay" }
       ]
     },
     {
-      id: "cosmic-punch",
-      code: "CH 02 / 06",
+      num: "02 / 06",
+      meta: "Everyone 3+ / Launch RC",
       title: "Cosmic Punch!",
-      rating: "Everyone 3+",
-      status: "Launch RC",
-      pitch: "Train cosmic fists in orbit, crack three-layer planets into glowing core ore, and trigger superpowers offline.",
+      hook: "Crack planets in orbit.",
+      accent: "#38BDF8",
       shots: [
-        { src: "assets/games/cosmic-punch-1.webp", alt: "Cosmic Punch! astronaut cracking a glowing fractured moon" },
-        { src: "assets/games/cosmic-punch-2.webp", alt: "Cosmic Punch! giant mode orbit squad smash" }
+        { src: "assets/games/cosmic-punch-1.webp", alt: "Cosmic Punch! cracking a glowing moon" },
+        { src: "assets/games/cosmic-punch-2.webp", alt: "Cosmic Punch! giant mode smash" }
       ]
     },
     {
-      id: "the-forge",
-      code: "CH 03 / 06",
-      title: "The Forge: Mythic Blade RPG",
-      rating: "13+ Action RPG",
-      status: "Launch RC",
-      pitch: "Mine rare ore, pour molten steel at the anvil, forge mythic katanas and hammers, and battle dungeon bosses offline.",
+      num: "03 / 06",
+      meta: "13+ RPG / Launch RC",
+      title: "The Forge",
+      hook: "Pour steel. Slay bosses.",
+      accent: "#FF5A36",
       shots: [
         { src: "assets/games/the-forge-1.webp", alt: "The Forge mythic Emberguard Katana reveal" },
-        { src: "assets/games/the-forge-2.webp", alt: "The Forge pouring molten metal into a blade mold" }
+        { src: "assets/games/the-forge-2.webp", alt: "The Forge pouring molten metal" }
       ]
     },
     {
-      id: "mine-dungeons",
-      code: "CH 04 / 06",
+      num: "04 / 06",
+      meta: "13+ Action / Launch RC",
       title: "Mine Dungeons",
-      rating: "13+ Action",
-      status: "Launch RC",
-      pitch: "Descend into lava foundries and frost crypts, gear up your raid squad, and break dungeon bosses offline.",
+      hook: "Raid the lava deep.",
+      accent: "#FB923C",
       shots: [
-        { src: "assets/games/mine-dungeons-1.webp", alt: "Mine Dungeons Gloamwright lava foundry boss arena" },
-        { src: "assets/games/mine-dungeons-2.webp", alt: "Mine Dungeons isometric dungeon raid combat" }
+        { src: "assets/games/mine-dungeons-1.webp", alt: "Mine Dungeons Gloamwright lava foundry boss" },
+        { src: "assets/games/mine-dungeons-2.webp", alt: "Mine Dungeons isometric raid battle" }
       ]
     },
     {
-      id: "god-mode",
-      code: "CH 05 / 06",
-      title: "God Mode: Offline Bot FPS",
-      rating: "13+ Shooter",
-      status: "Launch RC",
-      pitch: "Stylized golden-noir arena shooter built around smart AI bots, high-speed gunplay, and zero matchmaking waits.",
+      num: "05 / 06",
+      meta: "13+ FPS / Launch RC",
+      title: "God Mode",
+      hook: "Noir arena. Smart bots.",
+      accent: "#EAB308",
       shots: [
-        { src: "assets/games/god-mode-1.webp", alt: "God Mode Offline Bot FPS noir arena combat" },
-        { src: "assets/games/god-mode-2.webp", alt: "God Mode Offline Bot FPS key artwork" }
+        { src: "assets/games/god-mode-1.webp", alt: "God Mode Offline Bot FPS noir combat" },
+        { src: "assets/games/god-mode-2.webp", alt: "God Mode Offline Bot FPS emblem art" }
       ]
     },
     {
-      id: "arcade-hub",
-      code: "CH 06 / 06",
-      title: "8-in-1 Arcade Hub",
-      rating: "Everyone 3+",
-      status: "In development",
-      pitch: "Eight tactile 3D arcade rooms in one offline app: sink gold buckets, topple domino timber, clean pools, and outrun smart AI rivals.",
+      num: "06 / 06",
+      meta: "Everyone 3+ / 8 Rooms",
+      title: "8-in-1 Hub",
+      hook: "Eight 3D rooms. One app.",
+      accent: "#FFD43B",
       shots: [
-        { src: "assets/games/arcade-hub-1.webp", alt: "8-in-1 Arcade Hub multi-room 3D preview" },
-        { src: "assets/games/arcade-hub-2.webp", alt: "8-in-1 Arcade Hub Gold Swish and Timber Fall gameplay" }
+        { src: "assets/games/arcade-hub-1.webp", alt: "8-in-1 Arcade Hub showcase" },
+        { src: "assets/games/arcade-hub-2.webp", alt: "8-in-1 Arcade Hub Gold Swish and Timber Fall" }
       ]
     }
   ];
 
-  var activeIndex = 0;
-  var activeCam = 0;
-  var offlineMode = false;
-  var sfxEnabled = false;
+  var idx = 0;
+  var cam = 0;
+  var offline = false;
+  var sfx = false;
   var audioCtx = null;
 
-  var stageCode = document.getElementById("stage-code");
+  var stageMedia = document.getElementById("stage-media");
   var stageImg = document.getElementById("stage-img");
-  var stageStatus = document.getElementById("stage-status");
-  var stageRating = document.getElementById("stage-rating");
+  var stageNum = document.getElementById("stage-num");
+  var stageMeta = document.getElementById("stage-meta");
   var stageTitle = document.getElementById("stage-title");
-  var stagePitch = document.getElementById("stage-pitch");
-  var viewportWell = document.getElementById("viewport-well");
+  var stageHook = document.getElementById("stage-hook");
 
-  var cartridges = Array.prototype.slice.call(document.querySelectorAll(".cartridge"));
-  var camButtons = Array.prototype.slice.call(document.querySelectorAll("[data-cam]"));
-  var trackRows = Array.prototype.slice.call(document.querySelectorAll(".track-row"));
-  var filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
-  var dockFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-dock-filter]"));
-  var reelTiles = Array.prototype.slice.call(document.querySelectorAll("[data-load-game]"));
+  var carts = Array.prototype.slice.call(document.querySelectorAll(".cart"));
+  var posters = Array.prototype.slice.call(document.querySelectorAll(".poster"));
+  var camBtns = Array.prototype.slice.call(document.querySelectorAll("[data-cam]"));
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
 
   var btnPrev = document.getElementById("btn-prev");
   var btnNext = document.getElementById("btn-next");
   var offlineToggle = document.getElementById("offline-toggle");
-  var dockOffline = document.getElementById("dock-offline");
-  var dockSfx = document.getElementById("dock-sfx");
-  var offlineTitle = document.getElementById("offline-title");
-  var offlineDesc = document.getElementById("offline-desc");
-  var offlineFoot = document.getElementById("offline-foot");
-  var heroSignalLabel = document.querySelector("#hero-signal .signal-label");
+  var offlineLabel = document.getElementById("offline-label");
+  var airplaneBtn = document.getElementById("airplane-btn");
+  var manifestoLine = document.getElementById("manifesto-line");
+  var sfxToggle = document.getElementById("sfx-toggle");
 
-  function playClick(freq) {
-    if (!sfxEnabled) return;
+  function clickTone(freq) {
+    if (!sfx) return;
     try {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -118,197 +107,132 @@
       var gain = audioCtx.createGain();
       osc.type = "triangle";
       osc.frequency.setValueAtTime(freq || 420, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.045);
+      osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.04);
       gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
-      osc.stop(audioCtx.currentTime + 0.055);
+      osc.stop(audioCtx.currentTime + 0.05);
     } catch (_) {}
   }
 
-  function renderStage(index, cam, animate) {
-    activeIndex = (index + GAMES.length) % GAMES.length;
-    activeCam = cam === 1 ? 1 : 0;
-    var game = GAMES[activeIndex];
-    var shot = game.shots[activeCam];
+  function loadGame(nextIdx, nextCam, flash) {
+    idx = (nextIdx + GAMES.length) % GAMES.length;
+    cam = nextCam === 1 ? 1 : 0;
+    var g = GAMES[idx];
+    var shot = g.shots[cam];
 
-    if (animate && viewportWell) {
-      viewportWell.classList.add("is-switching");
+    if (flash && stageMedia) {
+      stageMedia.classList.add("is-switching");
       window.setTimeout(function () {
-        viewportWell.classList.remove("is-switching");
-      }, 120);
+        stageMedia.classList.remove("is-switching");
+      }, 110);
     }
 
-    stageCode.textContent = game.code;
+    document.documentElement.style.setProperty("--accent", g.accent);
     stageImg.src = shot.src;
     stageImg.alt = shot.alt;
-    stageStatus.textContent = offlineMode ? "Playing offline" : game.status;
-    stageRating.textContent = game.rating;
-    stageTitle.textContent = game.title;
-    stagePitch.textContent = game.pitch;
+    stageNum.textContent = g.num;
+    stageMeta.textContent = offline ? "No signal / Playing offline" : g.meta;
+    stageTitle.textContent = g.title;
+    stageHook.textContent = g.hook;
 
-    camButtons.forEach(function (btn) {
-      var isCurrent = Number(btn.getAttribute("data-cam")) === activeCam;
-      btn.classList.toggle("is-active", isCurrent);
-      btn.setAttribute("aria-pressed", String(isCurrent));
+    camBtns.forEach(function (b) {
+      var on = Number(b.getAttribute("data-cam")) === cam;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
     });
 
-    cartridges.forEach(function (cart) {
-      var isCurrent = Number(cart.getAttribute("data-game")) === activeIndex;
-      cart.classList.toggle("is-selected", isCurrent);
-      cart.setAttribute("aria-selected", String(isCurrent));
+    carts.forEach(function (c) {
+      var on = Number(c.getAttribute("data-game")) === idx;
+      c.classList.toggle("is-selected", on);
+      c.setAttribute("aria-selected", String(on));
     });
 
-    trackRows.forEach(function (row) {
-      var isCurrent = Number(row.getAttribute("data-game")) === activeIndex;
-      row.classList.toggle("is-playing", isCurrent);
-      var stateEl = row.querySelector(".track-state");
-      if (stateEl) stateEl.textContent = isCurrent ? "Loaded" : "Inspect";
+    posters.forEach(function (p) {
+      p.classList.toggle("is-active", Number(p.getAttribute("data-game")) === idx);
     });
   }
 
-  function setFilter(filter) {
-    trackRows.forEach(function (row) {
-      var track = row.getAttribute("data-track");
-      var show = filter === "all" || track === filter;
-      row.classList.toggle("is-hidden", !show);
-    });
-    filterButtons.forEach(function (btn) {
-      var active = btn.getAttribute("data-filter") === filter;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", String(active));
-    });
-    dockFilterButtons.forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-dock-filter") === filter);
-    });
+  function setOffline(state) {
+    offline = Boolean(state);
+    document.body.classList.toggle("is-offline", offline);
+    if (offlineToggle) offlineToggle.setAttribute("aria-pressed", String(offline));
+    if (offlineLabel) offlineLabel.textContent = offline ? "No signal" : "Offline ready";
+    if (airplaneBtn) {
+      airplaneBtn.setAttribute("aria-pressed", String(offline));
+      airplaneBtn.textContent = offline ? "Restore signal" : "Cut signal";
+    }
+    if (manifestoLine) {
+      manifestoLine.textContent = offline
+        ? "No signal. 6 of 6 still playable."
+        : "Offline. 60 fps. Zero forced ads.";
+    }
+    stageMeta.textContent = offline ? "No signal / Playing offline" : GAMES[idx].meta;
   }
 
-  function setOffline(nextState) {
-    offlineMode = Boolean(nextState);
-    document.body.classList.toggle("is-offline", offlineMode);
-    if (offlineToggle) {
-      offlineToggle.setAttribute("aria-pressed", String(offlineMode));
-      offlineToggle.textContent = offlineMode ? "Restore signal" : "Test airplane mode";
-    }
-    if (dockOffline) {
-      dockOffline.classList.toggle("is-active", offlineMode);
-      dockOffline.setAttribute("aria-pressed", String(offlineMode));
-      dockOffline.textContent = offlineMode ? "No signal" : "Offline";
-    }
-    if (offlineTitle) offlineTitle.textContent = offlineMode ? "No signal / Playing offline" : "Signal optional";
-    if (offlineDesc) {
-      offlineDesc.textContent = offlineMode
-        ? "Airplane mode simulated. Deck-06 and all 6 Android titles stay 100% playable with zero Wi-Fi or cell bars."
-        : "Every game runs its full gameplay loop locally with zero server lockouts. Flip the switch to simulate zero signal.";
-    }
-    if (offlineFoot) offlineFoot.textContent = offlineMode ? "Zero signal active / 6 of 6 running" : "6 / 6 titles playable offline";
-    if (heroSignalLabel) heroSignalLabel.textContent = offlineMode ? "No signal / Playing offline" : "Offline playable";
-    stageStatus.textContent = offlineMode ? "Playing offline" : GAMES[activeIndex].status;
-  }
-
-  cartridges.forEach(function (cart) {
-    cart.addEventListener("click", function () {
-      playClick(460);
-      renderStage(Number(cart.getAttribute("data-game")), 0, true);
+  carts.forEach(function (c) {
+    c.addEventListener("click", function () {
+      clickTone(460);
+      loadGame(Number(c.getAttribute("data-game")), 0, true);
     });
   });
 
-  camButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      playClick(540);
-      renderStage(activeIndex, Number(btn.getAttribute("data-cam")), true);
-    });
-  });
-
-  trackRows.forEach(function (row) {
-    function activate() {
-      playClick(440);
-      renderStage(Number(row.getAttribute("data-game")), 0, true);
+  posters.forEach(function (p) {
+    function open() {
+      clickTone(500);
+      loadGame(Number(p.getAttribute("data-game")), 0, true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    row.addEventListener("click", activate);
-    row.addEventListener("keydown", function (e) {
+    p.addEventListener("click", open);
+    p.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        activate();
+        open();
       }
     });
   });
 
-  reelTiles.forEach(function (tile) {
-    tile.addEventListener("click", function () {
-      playClick(520);
-      renderStage(
-        Number(tile.getAttribute("data-load-game")),
-        Number(tile.getAttribute("data-load-cam")),
-        true
-      );
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  camBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      clickTone(560);
+      loadGame(idx, Number(b.getAttribute("data-cam")), true);
     });
   });
 
-  if (btnPrev) {
-    btnPrev.addEventListener("click", function () {
-      playClick(340);
-      renderStage(activeIndex - 1, 0, true);
-    });
-  }
-  if (btnNext) {
-    btnNext.addEventListener("click", function () {
-      playClick(480);
-      renderStage(activeIndex + 1, 0, true);
-    });
-  }
+  if (btnPrev) btnPrev.addEventListener("click", function () { clickTone(340); loadGame(idx - 1, 0, true); });
+  if (btnNext) btnNext.addEventListener("click", function () { clickTone(480); loadGame(idx + 1, 0, true); });
 
-  filterButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      playClick(380);
-      setFilter(btn.getAttribute("data-filter"));
+  filterBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      clickTone(380);
+      var f = b.getAttribute("data-filter");
+      posters.forEach(function (p) {
+        p.classList.toggle("is-hidden", f !== "all" && p.getAttribute("data-track") !== f);
+      });
+      filterBtns.forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("is-active", on);
+        x.setAttribute("aria-pressed", String(on));
+      });
     });
   });
 
-  dockFilterButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      playClick(380);
-      setFilter(btn.getAttribute("data-dock-filter"));
-      var gamesEl = document.getElementById("games");
-      if (gamesEl) gamesEl.scrollIntoView({ behavior: "smooth" });
-    });
-  });
+  if (offlineToggle) offlineToggle.addEventListener("click", function () { clickTone(300); setOffline(!offline); });
+  if (airplaneBtn) airplaneBtn.addEventListener("click", function () { clickTone(300); setOffline(!offline); });
 
-  if (offlineToggle) {
-    offlineToggle.addEventListener("click", function () {
-      playClick(offlineMode ? 520 : 280);
-      setOffline(!offlineMode);
-    });
-  }
-
-  if (dockOffline) {
-    dockOffline.addEventListener("click", function () {
-      playClick(offlineMode ? 520 : 280);
-      setOffline(!offlineMode);
-    });
-  }
-
-  if (dockSfx) {
-    dockSfx.addEventListener("click", function () {
-      sfxEnabled = !sfxEnabled;
-      dockSfx.classList.toggle("is-active", sfxEnabled);
-      dockSfx.setAttribute("aria-pressed", String(sfxEnabled));
-      dockSfx.textContent = sfxEnabled ? "SFX on" : "SFX off";
-      if (sfxEnabled) playClick(600);
+  if (sfxToggle) {
+    sfxToggle.addEventListener("click", function () {
+      sfx = !sfx;
+      sfxToggle.classList.toggle("is-active", sfx);
+      sfxToggle.setAttribute("aria-pressed", String(sfx));
+      if (sfx) clickTone(600);
     });
   }
 
   window.addEventListener("keydown", function (e) {
-    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-    if (e.key === "ArrowRight") {
-      playClick(480);
-      renderStage(activeIndex + 1, 0, true);
-    } else if (e.key === "ArrowLeft") {
-      playClick(340);
-      renderStage(activeIndex - 1, 0, true);
-    }
+    if (e.key === "ArrowRight") { clickTone(480); loadGame(idx + 1, 0, true); }
+    else if (e.key === "ArrowLeft") { clickTone(340); loadGame(idx - 1, 0, true); }
   });
 })();

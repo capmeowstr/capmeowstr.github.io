@@ -45,6 +45,8 @@ def check(browser, url, device, width, height):
         response = page.request.get(url + path)
         assert response.ok and response.text().strip() == content, path
     body = page.locator("body").inner_text()
+    words = len(body.split())
+    assert words <= 150, f"Too much fluff copy: {words} words (max 150)"
     for value in ("GREATESTDEV", "GREATESTDEV LLP", "T26LL1299C", "#11-22 Paya Lebar Square, Singapore", email):
         assert value in body, value
     assert "Grow Wings" not in body, "Parked Grow Wings must not appear on live site"
@@ -58,8 +60,8 @@ def check(browser, url, device, width, height):
     favicon = page.request.get(url + icon.get_attribute("href"))
     assert favicon.status == 200 and "image/svg+xml" in favicon.headers["content-type"]
     assert page.locator(".brand img.badge").count() == 2
-    assert page.locator("article.track-row").count() == 6
-    assert page.locator("article.track-row h3").all_text_contents() == expected_games
+    assert page.locator("article.poster").count() == 6
+    assert page.locator("article.poster h2").all_text_contents() == expected_games
 
     # Force eager load check on all images
     page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
@@ -73,26 +75,24 @@ def check(browser, url, device, width, height):
         "[document.documentElement, document.body].every(e => e.scrollWidth <= e.clientWidth && getComputedStyle(e).overflowX === 'clip')"
     )
 
-    # Interactive Deck-06 checks
-    page.locator('.cartridge[data-game="4"]').click()
-    assert page.locator("#stage-title").inner_text() == "God Mode: Offline Bot FPS"
-    assert page.locator('#god-mode.is-playing').count() == 1
+    # Interactive Stage + Signal-Cut checks
+    page.locator('.cart[data-game="4"]').click()
+    assert page.locator("#stage-title").inner_text() == "God Mode"
     page.locator('[data-cam="1"]').click()
     assert "god-mode-2.webp" in page.locator("#stage-img").get_attribute("src")
-    page.locator('.filter-btn[data-filter="teen"]').click()
-    assert page.locator("article.track-row:visible").count() == 3
-    page.locator('.filter-btn[data-filter="all"]').click()
-    assert page.locator("article.track-row:visible").count() == 6
-    page.locator("#offline-toggle").click()
-    assert "No signal" in page.locator("#offline-title").inner_text()
-    page.locator("#offline-toggle").click()
-    # Reset back to Game 01 for clean screenshot
-    page.locator('.cartridge[data-game="0"]').click()
+    page.locator('.f-btn[data-filter="teen"]').click()
+    assert page.locator("article.poster:visible").count() == 3
+    page.locator('.f-btn[data-filter="all"]').click()
+    assert page.locator("article.poster:visible").count() == 6
+    page.locator("#airplane-btn").click()
+    assert "No signal" in page.locator("#manifesto-line").inner_text()
+    page.locator("#airplane-btn").click()
+    page.locator('.cart[data-game="0"]').click()
     page.wait_for_timeout(200)
 
     if device != "fold":
-        page.screenshot(path=output / f"greatestdev_site_{device}.png", full_page=True)
-    print(f"PASS {device} {width}x{height} | games=6 interactive=OK overflow=0 errors={len(errors)} failures={len(failures)}")
+        page.screenshot(path=output / f"greatestdev_bold_{device}.png", full_page=True)
+    print(f"PASS {device} {width}x{height} | words={words} games=6 interactive=OK overflow=0 errors={len(errors)} failures={len(failures)}")
     assert not (errors or exceptions or failures), (errors, exceptions, failures)
     page.close()
 
