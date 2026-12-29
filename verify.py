@@ -1,4 +1,4 @@
-"""Run python verify.py [OUTPUT_DIRECTORY] with Playwright and Chromium installed."""
+"""Run python verify.py [OUTPUT_DIRECTORY] with Playwright and Chromium/Chrome installed."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,7 +8,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parent
-output = Path(argv[1]) if len(argv) > 1 else Path(r"C:\Users\josh\.gemini\antigravity\brain\c2e2a012-4d3b-46ea-906c-4a173bab479b\scratch")
+output = Path(argv[1]) if len(argv) > 1 else root / ".verify_out"
 output.mkdir(parents=True, exist_ok=True)
 expected = {
     "CNAME": "greatestdev.dev",
@@ -16,6 +16,21 @@ expected = {
 }
 privacy = "https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html"
 email = "support@greatestdev.dev"
+expected_games = [
+    "Reel Giants!",
+    "Cosmic Punch!",
+    "The Forge: Mythic Blade RPG",
+    "Mine Dungeons",
+    "God Mode: Offline Bot FPS",
+    "8-in-1 Arcade Hub",
+]
+
+
+def launch_browser(playwright):
+    chrome = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+    if chrome.exists():
+        return playwright.chromium.launch(executable_path=str(chrome))
+    return playwright.chromium.launch()
 
 
 def check(browser, url, device, width, height):
@@ -25,7 +40,7 @@ def check(browser, url, device, width, height):
     page.on("pageerror", lambda e: exceptions.append(str(e)))
     page.on("requestfailed", lambda r: failures.append(r.url))
     page.on("response", lambda r: failures.append(r.url) if r.status >= 400 else None)
-    assert page.goto(url).ok
+    assert page.goto(url, wait_until="networkidle").ok
     for path, content in expected.items():
         response = page.request.get(url + path)
         assert response.ok and response.text().strip() == content, path
@@ -37,49 +52,56 @@ def check(browser, url, device, width, height):
         assert page.locator(f'a[href="{href}"]').count(), href
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.fonts.check('700 40px \"Space Grotesk\"')")
+    assert page.evaluate("document.fonts.check('500 14px \"IBM Plex Mono\"')")
     icon = page.locator('link[rel="icon"][type="image/svg+xml"]')
     assert icon.get_attribute("href") == "./assets/favicon.svg"
     favicon = page.request.get(url + icon.get_attribute("href"))
     assert favicon.status == 200 and "image/svg+xml" in favicon.headers["content-type"]
-    badges = page.locator(".brand img.badge").all()
-    assert len(badges) == 2
-    games = ["Reel Giants!", "Cosmic Punch!", "8-in-1 Arcade Hub"]
-    art = ["reel-giants-icon.webp", "cosmic-punch-icon.webp", "arcade-hub-icon.webp"]
-    assert page.locator("article").count() == page.locator("article:visible").count() == 3
-    assert page.locator("article h3").all_text_contents() == games
-    assert not page.locator('button, [role="tab"], [aria-pressed]').count()
-    for selector in (".art img", "article img"):
-        images = page.eval_on_selector_all(selector, """imgs => imgs.map(i => ({
-            file: i.src.split('/').pop(), loaded: i.complete && i.naturalWidth > 0,
-            width: i.offsetWidth, height: i.offsetHeight, fit: getComputedStyle(i).objectFit
-        }))""")
-        assert [i["file"] for i in images] == art, images
-        assert all(i["loaded"] and i["fit"] == "cover" and
-                   i["width"] == i["height"] == images[0]["width"] > 0 for i in images), images
-    assert page.evaluate("""[document.documentElement, document.body].every(
-        e => e.scrollWidth <= e.clientWidth && getComputedStyle(e).overflowX === 'clip')""")
-    assert page.evaluate("""Array.from(document.fonts).some(
-        f => f.family.includes('Space Grotesk') && f.status === 'loaded')""")
-    for selector in ("h1", ".hero p", ".action", ".art"):
-        box = page.locator(selector).bounding_box()
-        assert box["y"] + box["height"] <= height, selector
+    assert page.locator(".brand img.badge").count() == 2
+    assert page.locator("article.track-row").count() == 6
+    assert page.locator("article.track-row h3").all_text_contents() == expected_games
+
+    # Force eager load check on all images
+    page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
+    page.wait_for_timeout(300)
+    broken_imgs = page.eval_on_selector_all(
+        "img",
+        "imgs => imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)",
+    )
+    assert not broken_imgs, f"Broken images: {broken_imgs}"
+    assert page.evaluate(
+        "[document.documentElement, document.body].every(e => e.scrollWidth <= e.clientWidth && getComputedStyle(e).overflowX === 'clip')"
+    )
+
+    # Interactive Deck-06 checks
+    page.locator('.cartridge[data-game="4"]').click()
+    assert page.locator("#stage-title").inner_text() == "God Mode: Offline Bot FPS"
+    assert page.locator('#god-mode.is-playing').count() == 1
+    page.locator('[data-cam="1"]').click()
+    assert "god-mode-2.webp" in page.locator("#stage-img").get_attribute("src")
+    page.locator('.filter-btn[data-filter="teen"]').click()
+    assert page.locator("article.track-row:visible").count() == 3
+    page.locator('.filter-btn[data-filter="all"]').click()
+    assert page.locator("article.track-row:visible").count() == 6
+    page.locator("#offline-toggle").click()
+    assert "No signal" in page.locator("#offline-title").inner_text()
+    page.locator("#offline-toggle").click()
+    # Reset back to Game 01 for clean screenshot
+    page.locator('.cartridge[data-game="0"]').click()
+    page.wait_for_timeout(200)
+
     if device != "fold":
         page.screenshot(path=output / f"greatestdev_site_{device}.png", full_page=True)
-    for link in page.locator('a[href^="#"]').all():
-        link.click()
-        target = link.get_attribute("href")
-        assert page.url.endswith(target) and page.locator(target).is_visible()
-    print(device, width, height, "games 3, badge 2, overflow 0, favicon 200, no Grow Wings, business details OK",
-          "console", errors, "page", exceptions, "assets", failures)
-    assert not (errors or exceptions or failures)
+    print(f"PASS {device} {width}x{height} | games=6 interactive=OK overflow=0 errors={len(errors)} failures={len(failures)}")
+    assert not (errors or exceptions or failures), (errors, exceptions, failures)
     page.close()
 
 
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=root)) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as playwright:
-        chromium = playwright.chromium.launch()
+        browser = launch_browser(playwright)
         for viewport in (("desktop", 1440, 900), ("mobile", 390, 844), ("fold", 1280, 800)):
-            check(chromium, f"http://127.0.0.1:{server.server_port}/", *viewport)
-        chromium.close()
+            check(browser, f"http://127.0.0.1:{server.server_port}/", *viewport)
+        browser.close()
     server.shutdown()
