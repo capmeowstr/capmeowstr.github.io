@@ -7,13 +7,14 @@
   <meta name="description" content="GREATESTDEV is an independent studio in Singapore making fast, tactile 3D arcade games for Android.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/ibm-plex-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
   <header>
     <a class="brand" href="#top">
       <img class="badge" src="assets/greatestdev-badge.webp" alt="" width="44" height="44" aria-hidden="true">
-      GREATESTDEV
+      <span>GREATESTDEV</span>
     </a>
     <nav aria-label="Main">
       <a href="#games">Games</a>
@@ -21,65 +22,114 @@
       <a href="#support">Support</a>
     </nav>
   </header>
+
   <main>
     <section class="hero" aria-labelledby="headline">
-      <div>
+      <div class="hero-copy">
         <h1 id="headline">Fast, tactile 3D arcade games for Android.</h1>
-        <p>Independent mobile game studio in Singapore. Built for smooth 1-thumb play — offline and free of forced mid-action ads.</p>
-        <a class="action" href="#games">See the games</a>
+        <p>One-thumb offline play from Singapore, free of forced ads.</p>
+        <div class="hero-actions">
+          <a class="action" href="#games">See the games</a>
+          <span class="spec-note">Android, offline ready</span>
+        </div>
       </div>
-      <div class="art">
-        <a href="#reel-giants"><img src="assets/reel-giants-icon.webp" alt="Reel Giants!"></a>
-        <a href="#cosmic-punch"><img src="assets/cosmic-punch-icon.webp" alt="Cosmic Punch!"></a>
-        <a href="#arcade-hub"><img src="assets/arcade-hub-icon.webp" alt="8-in-1 Arcade Hub"></a>
+
+      <div class="deck">
+        <div class="art">
+          <a href="#reel-giants" aria-label="Reel Giants!">
+            <img src="assets/reel-giants-icon.webp" alt="Reel Giants!">
+          </a>
+          <a href="#cosmic-punch" aria-label="Cosmic Punch!">
+            <img src="assets/cosmic-punch-icon.webp" alt="Cosmic Punch!">
+          </a>
+          <a href="#arcade-hub" aria-label="8-in-1 Arcade Hub">
+            <img src="assets/arcade-hub-icon.webp" alt="8-in-1 Arcade Hub">
+          </a>
+        </div>
+        <div class="deck-bar" aria-hidden="true">
+          <span>Catalog 2026</span>
+          <span>03 Android titles</span>
+        </div>
       </div>
     </section>
+
     <section id="games" aria-labelledby="catalog">
-      <h2 id="catalog">Featured games</h2>
-      <article id="reel-giants">
-        <img src="assets/reel-giants-icon.webp" alt="A crowned shark bursting out of the water">
-        <div>
-          <h3>Reel Giants!</h3>
-          <p>Cast your giant net, hold to reel in colossal island bosses, and build a walkable 3D Mega-Tank Aquarium offline.</p>
-        </div>
-        <span>Coming soon</span>
-      </article>
-      <article id="cosmic-punch">
-        <img src="assets/cosmic-punch-icon.webp" alt="A glowing gauntlet punching through a giant planet">
-        <div>
-          <h3>Cosmic Punch!</h3>
-          <p>Train cosmic fists in orbit, crack 3-layer planets into glowing core ore, and unleash superpowers offline.</p>
-        </div>
-        <span>Coming soon</span>
-      </article>
-      <article id="arcade-hub">
-        <img src="assets/arcade-hub-icon.webp" alt="A glossy 3D red and gold arcade joystick with bright sparks">
-        <div>
-          <h3>8-in-1 Arcade Hub</h3>
-          <p>Eight tactile 3D arcade rooms in one offline app — blast buildings, slice glowing objects, clean pools, and race turbo crates against smart AI rivals.</p>
-        </div>
-        <span>In development</span>
-      </article>
+      <div class="section-head">
+        <h2 id="catalog">Featured games</h2>
+        <span class="section-meta">03 titles in production</span>
+      </div>
+
+      <div class="catalog-list">
+        <article id="reel-giants">
+          <img src="assets/reel-giants-icon.webp" alt="A crowned shark bursting out of the water">
+          <div class="game-info">
+            <h3>Reel Giants!</h3>
+            <p>Cast your giant net, hold to reel in colossal island bosses, and build a walkable 3D Mega-Tank Aquarium offline.</p>
+          </div>
+          <span class="status">Coming soon</span>
+        </article>
+
+        <article id="cosmic-punch">
+          <img src="assets/cosmic-punch-icon.webp" alt="A glowing gauntlet punching through a giant planet">
+          <div class="game-info">
+            <h3>Cosmic Punch!</h3>
+            <p>Train cosmic fists in orbit, crack three-layer planets into core ore, and trigger superpowers offline.</p>
+          </div>
+          <span class="status">Coming soon</span>
+        </article>
+
+        <article id="arcade-hub">
+          <img src="assets/arcade-hub-icon.webp" alt="A glossy 3D red and gold arcade joystick with bright sparks">
+          <div class="game-info">
+            <h3>8-in-1 Arcade Hub</h3>
+            <p>Eight tactile 3D arcade rooms in one offline app: blast buildings, slice targets, clean pools, and race smart AI rivals.</p>
+          </div>
+          <span class="status">In development</span>
+        </article>
+      </div>
     </section>
-    <section id="studio">
-      <h2>Studio</h2>
-      <p>We craft fast, tactile Android games you can pick up in one second with one thumb — zero clutter, true offline play, and honest rewards.</p>
+
+    <section id="studio" aria-labelledby="studio-heading">
+      <div class="studio-lead">
+        <h2 id="studio-heading">Studio</h2>
+        <p>Fast, tactile Android games built for one thumb, zero clutter, true offline play, and honest rewards.</p>
+      </div>
+      <dl class="studio-specs">
+        <div>
+          <dt>Offline ready</dt>
+          <dd>Full gameplay loops run cleanly without a signal.</dd>
+        </div>
+        <div>
+          <dt>One-thumb control</dt>
+          <dd>Direct touch feedback built for instant pick-up play.</dd>
+        </div>
+        <div>
+          <dt>Zero forced ads</dt>
+          <dd>No mid-action popups; optional rewards only.</dd>
+        </div>
+      </dl>
     </section>
   </main>
+
   <footer>
-    <a class="brand" href="#top">
-      <img class="badge" src="assets/greatestdev-badge.webp" alt="" width="44" height="44" aria-hidden="true">
-      GREATESTDEV
-    </a>
-    <div>
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <img class="badge" src="assets/greatestdev-badge.webp" alt="" width="44" height="44" aria-hidden="true">
+        <span>GREATESTDEV</span>
+      </a>
+      <span class="colophon">© 2026 GreatestDev, Singapore</span>
+    </div>
+    <div class="footer-col">
       <strong>GREATESTDEV LLP</strong>
       <p>UEN T26LL1299C<br>60 Paya Lebar Road, #11-22 Paya Lebar Square, Singapore 409051</p>
     </div>
-    <div id="support">
+    <div class="footer-col" id="support">
       <h2>Player support</h2>
       <a href="mailto:support@greatestdev.dev">support@greatestdev.dev</a>
     </div>
-    <a href="https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html">Privacy policy</a>
+    <div class="footer-col footer-legal">
+      <a href="https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html">Privacy policy</a>
+    </div>
   </footer>
 </body>
 </html>
