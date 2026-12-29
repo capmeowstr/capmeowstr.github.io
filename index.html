@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GREATESTDEV | Singapore 3D mobile game studio</title>
-  <meta name="description" content="GREATESTDEV builds six offline 3D Android games in Singapore. Zero forced ads.">
+  <meta name="description" content="GREATESTDEV is an independent Singapore studio building six offline 3D Android games with zero forced ads.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ibm-plex-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
-  <!-- FULL-BLEED 100SVH CINEMA STAGE -->
-  <section class="stage" aria-label="Featured 3D game stage">
+  <!-- HERO: 78SVH FULL-BLEED GAMEPLAY STAGE -->
+  <section class="stage" aria-label="Featured Android game">
     <div class="stage-media" id="stage-media">
       <img
         id="stage-img"
@@ -29,156 +29,184 @@
         <img class="badge" src="assets/greatestdev-badge.webp" alt="" width="36" height="36" aria-hidden="true">
         <span class="wordmark">GREATESTDEV</span>
       </a>
-
       <nav class="hud-nav" aria-label="Main">
-        <a href="#games">06 Games</a>
-        <a href="#support">Studio</a>
-        <button type="button" class="hud-pill" id="offline-toggle" aria-pressed="false">
-          <span class="led" aria-hidden="true"></span>
-          <span id="offline-label">Offline ready</span>
-        </button>
-        <button type="button" class="hud-pill hud-sfx" id="sfx-toggle" aria-pressed="false">SFX</button>
+        <a href="#games">Games</a>
+        <a href="#studio">Studio</a>
+        <a href="#support">Support</a>
       </nav>
     </header>
 
     <div class="stage-center">
       <div class="stage-title-block">
-        <div class="stage-kicker">
-          <span id="stage-num">01 / 06</span>
-          <span id="stage-meta">Everyone 3+ / Launch RC</span>
-        </div>
         <h1 id="stage-title">Reel Giants!</h1>
         <p class="stage-hook" id="stage-hook">Giant fish. Walkable 3D tank.</p>
+        <div class="stage-meta-row">
+          <span class="meta-pill" id="stage-rating">Everyone 3+</span>
+          <span class="meta-text" id="stage-status">Coming soon on Android</span>
+        </div>
+        <div class="stage-actions">
+          <button type="button" class="btn-primary" id="hero-open-btn">View game</button>
+          <a class="btn-ghost" href="#games">Browse all 6</a>
+        </div>
       </div>
 
-      <div class="stage-controls">
-        <div class="cam-pair" role="group" aria-label="Switch gameplay frame">
-          <button type="button" class="key-btn is-active" data-cam="0" aria-pressed="true">01</button>
-          <button type="button" class="key-btn" data-cam="1" aria-pressed="false">02</button>
-        </div>
-        <button type="button" class="key-btn" id="btn-prev" aria-label="Previous game">Prev</button>
-        <button type="button" class="key-btn key-gold" id="btn-next" aria-label="Next game">Next</button>
+      <div class="stage-arrows" role="group" aria-label="Cycle featured games">
+        <button type="button" class="arrow-btn" id="btn-prev" aria-label="Previous game">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="arrow-btn" id="btn-next" aria-label="Next game">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
       </div>
     </div>
 
-    <!-- PHYSICAL CARTRIDGE DOCK -->
-    <div class="cart-rail" role="listbox" aria-label="Select game">
-      <button type="button" class="cart is-selected" role="option" aria-selected="true" data-game="0">
-        <img src="assets/reel-giants-icon.webp" alt="Reel Giants!" width="96" height="96">
-        <span>01 Reel Giants</span>
+    <!-- NAMED GAME SELECTOR TABS (SCROLLABLE ON MOBILE, NEVER TRUNCATED) -->
+    <div class="game-tabs" role="tablist" aria-label="Select featured game">
+      <button type="button" class="game-tab is-selected" role="tab" aria-selected="true" data-game="0">
+        <img src="assets/reel-giants-icon.webp" alt="" width="36" height="36" aria-hidden="true">
+        <span>Reel Giants!</span>
       </button>
-      <button type="button" class="cart" role="option" aria-selected="false" data-game="1">
-        <img src="assets/cosmic-punch-icon.webp" alt="Cosmic Punch!" width="96" height="96">
-        <span>02 Cosmic Punch</span>
+      <button type="button" class="game-tab" role="tab" aria-selected="false" data-game="1">
+        <img src="assets/cosmic-punch-icon.webp" alt="" width="36" height="36" aria-hidden="true">
+        <span>Cosmic Punch!</span>
       </button>
-      <button type="button" class="cart" role="option" aria-selected="false" data-game="2">
-        <img src="assets/games/the-forge-icon.webp" alt="The Forge" width="96" height="96">
-        <span>03 The Forge</span>
+      <button type="button" class="game-tab" role="tab" aria-selected="false" data-game="2">
+        <img src="assets/games/the-forge-icon.webp" alt="" width="36" height="36" aria-hidden="true">
+        <span>The Forge</span>
       </button>
-      <button type="button" class="cart" role="option" aria-selected="false" data-game="3">
-        <img src="assets/games/mine-dungeons-icon.webp" alt="Mine Dungeons" width="96" height="96">
-        <span>04 Mine Dungeons</span>
+      <button type="button" class="game-tab" role="tab" aria-selected="false" data-game="3">
+        <img src="assets/games/mine-dungeons-icon.webp" alt="" width="36" height="36" aria-hidden="true">
+        <span>Mine Dungeons</span>
       </button>
-      <button type="button" class="cart" role="option" aria-selected="false" data-game="4">
-        <img src="assets/games/god-mode-icon.webp" alt="God Mode FPS" width="96" height="96">
-        <span>05 God Mode</span>
+      <button type="button" class="game-tab" role="tab" aria-selected="false" data-game="4">
+        <img src="assets/games/god-mode-icon.webp" alt="" width="36" height="36" aria-hidden="true">
+        <span>God Mode FPS</span>
       </button>
-      <button type="button" class="cart" role="option" aria-selected="false" data-game="5">
-        <img src="assets/arcade-hub-icon.webp" alt="8-in-1 Arcade Hub" width="96" height="96">
-        <span>06 Arcade Hub</span>
+      <button type="button" class="game-tab" role="tab" aria-selected="false" data-game="5">
+        <img src="assets/arcade-hub-icon.webp" alt="" width="36" height="36" aria-hidden="true">
+        <span>8-in-1 Hub</span>
       </button>
     </div>
   </section>
 
-  <!-- EDGE-TO-EDGE FULL-BLEED GAME POSTER WALL (PURE SHOW, ZERO PARAGRAPHS) -->
-  <main id="games" class="poster-wall">
+  <!-- ASYMMETRIC GAME POSTER WALL (EVERY POSTER OPENS ITS REAL DETAIL SHEET) -->
+  <main id="games" class="catalog">
     <div class="wall-bar">
-      <span class="wall-label">All 06 Android builds</span>
-      <div class="filter-bar" role="group" aria-label="Filter games">
-        <button type="button" class="f-btn is-active" data-filter="all" aria-pressed="true">All 06</button>
-        <button type="button" class="f-btn" data-filter="family" aria-pressed="false">3+</button>
-        <button type="button" class="f-btn" data-filter="teen" aria-pressed="false">13+</button>
+      <h2>Android lineup</h2>
+      <div class="filter-bar" role="group" aria-label="Filter games by audience">
+        <button type="button" class="f-btn is-active" data-filter="all" aria-pressed="true">All 6</button>
+        <button type="button" class="f-btn" data-filter="family" aria-pressed="false">Everyone 3+</button>
+        <button type="button" class="f-btn" data-filter="teen" aria-pressed="false">13+ Action</button>
       </div>
     </div>
 
     <div class="wall-grid">
-      <article id="reel-giants" class="poster poster-wide is-active" data-game="0" data-track="family" tabindex="0">
-        <img class="shot-a" src="assets/games/reel-giants-2.webp" alt="Reel Giants! Rift World boss gameplay" width="960" height="540">
-        <img class="shot-b" src="assets/games/reel-giants-1.webp" alt="Reel Giants! shark boss breach" width="960" height="540" loading="lazy">
-        <span class="poster-num" aria-hidden="true">01</span>
-        <div class="poster-foot">
-          <h2>Reel Giants!</h2>
-          <span>Giant fish. Walkable 3D tank.</span>
-        </div>
+      <article id="reel-giants" class="poster poster-wide" data-game="0" data-track="family">
+        <button type="button" class="poster-trigger" data-open-game="0">
+          <img class="shot-a" src="assets/games/reel-giants-2.webp" alt="Reel Giants! Rift World boss gameplay" width="960" height="540">
+          <img class="shot-b" src="assets/games/reel-giants-1.webp" alt="Reel Giants! shark boss breach" width="960" height="540" loading="lazy">
+          <span class="poster-badge">Everyone 3+</span>
+          <span class="poster-foot">
+            <span class="poster-text">
+              <strong class="poster-title">Reel Giants!</strong>
+              <span class="poster-hook">Giant fish. Walkable 3D tank.</span>
+            </span>
+            <span class="poster-cta">Details</span>
+          </span>
+        </button>
       </article>
 
-      <article id="cosmic-punch" class="poster" data-game="1" data-track="family" tabindex="0">
-        <img class="shot-a" src="assets/games/cosmic-punch-1.webp" alt="Cosmic Punch! planet smash" width="960" height="540">
-        <img class="shot-b" src="assets/games/cosmic-punch-2.webp" alt="Cosmic Punch! Giant Mode" width="960" height="540" loading="lazy">
-        <span class="poster-num" aria-hidden="true">02</span>
-        <div class="poster-foot">
-          <h2>Cosmic Punch!</h2>
-          <span>Crack planets in orbit.</span>
-        </div>
+      <article id="cosmic-punch" class="poster" data-game="1" data-track="family">
+        <button type="button" class="poster-trigger" data-open-game="1">
+          <img class="shot-a" src="assets/games/cosmic-punch-1.webp" alt="Cosmic Punch! planet smash" width="960" height="540">
+          <img class="shot-b" src="assets/games/cosmic-punch-2.webp" alt="Cosmic Punch! Giant Mode" width="960" height="540" loading="lazy">
+          <span class="poster-badge">Everyone 3+</span>
+          <span class="poster-foot">
+            <span class="poster-text">
+              <strong class="poster-title">Cosmic Punch!</strong>
+              <span class="poster-hook">Crack planets in orbit.</span>
+            </span>
+            <span class="poster-cta">Details</span>
+          </span>
+        </button>
       </article>
 
-      <article id="the-forge" class="poster" data-game="2" data-track="teen" tabindex="0">
-        <img class="shot-a" src="assets/games/the-forge-1.webp" alt="The Forge mythic blade reveal" width="960" height="540">
-        <img class="shot-b" src="assets/games/the-forge-2.webp" alt="The Forge molten steel pour" width="960" height="540" loading="lazy">
-        <span class="poster-num" aria-hidden="true">03</span>
-        <div class="poster-foot">
-          <h2>The Forge: Mythic Blade RPG</h2>
-          <span>Pour steel. Slay bosses.</span>
-        </div>
+      <article id="the-forge" class="poster" data-game="2" data-track="teen">
+        <button type="button" class="poster-trigger" data-open-game="2">
+          <img class="shot-a" src="assets/games/the-forge-1.webp" alt="The Forge mythic blade reveal" width="960" height="540">
+          <img class="shot-b" src="assets/games/the-forge-2.webp" alt="The Forge molten steel pour" width="960" height="540" loading="lazy">
+          <span class="poster-badge">13+ Action RPG</span>
+          <span class="poster-foot">
+            <span class="poster-text">
+              <strong class="poster-title">The Forge: Mythic Blade RPG</strong>
+              <span class="poster-hook">Pour steel. Slay bosses.</span>
+            </span>
+            <span class="poster-cta">Details</span>
+          </span>
+        </button>
       </article>
 
-      <article id="mine-dungeons" class="poster poster-wide" data-game="3" data-track="teen" tabindex="0">
-        <img class="shot-a" src="assets/games/mine-dungeons-2.webp" alt="Mine Dungeons isometric raid" width="960" height="540">
-        <img class="shot-b" src="assets/games/mine-dungeons-1.webp" alt="Mine Dungeons lava foundry boss" width="960" height="540" loading="lazy">
-        <span class="poster-num" aria-hidden="true">04</span>
-        <div class="poster-foot">
-          <h2>Mine Dungeons</h2>
-          <span>Raid the lava deep.</span>
-        </div>
+      <article id="mine-dungeons" class="poster poster-wide" data-game="3" data-track="teen">
+        <button type="button" class="poster-trigger" data-open-game="3">
+          <img class="shot-a" src="assets/games/mine-dungeons-2.webp" alt="Mine Dungeons isometric raid" width="960" height="540">
+          <img class="shot-b" src="assets/games/mine-dungeons-1.webp" alt="Mine Dungeons lava foundry boss" width="960" height="540" loading="lazy">
+          <span class="poster-badge">13+ Action</span>
+          <span class="poster-foot">
+            <span class="poster-text">
+              <strong class="poster-title">Mine Dungeons</strong>
+              <span class="poster-hook">Raid the lava deep.</span>
+            </span>
+            <span class="poster-cta">Details</span>
+          </span>
+        </button>
       </article>
 
-      <article id="god-mode" class="poster poster-wide" data-game="4" data-track="teen" tabindex="0">
-        <img class="shot-a" src="assets/games/god-mode-1.webp" alt="God Mode noir bot arena" width="960" height="540">
-        <img class="shot-b" src="assets/games/god-mode-2.webp" alt="God Mode emblem art" width="960" height="540" loading="lazy">
-        <span class="poster-num" aria-hidden="true">05</span>
-        <div class="poster-foot">
-          <h2>God Mode: Offline Bot FPS</h2>
-          <span>Noir arena. Smart bots.</span>
-        </div>
+      <article id="god-mode" class="poster poster-wide" data-game="4" data-track="teen">
+        <button type="button" class="poster-trigger" data-open-game="4">
+          <img class="shot-a" src="assets/games/god-mode-1.webp" alt="God Mode noir bot arena" width="960" height="540">
+          <img class="shot-b" src="assets/games/god-mode-2.webp" alt="God Mode emblem art" width="960" height="540" loading="lazy">
+          <span class="poster-badge">13+ FPS</span>
+          <span class="poster-foot">
+            <span class="poster-text">
+              <strong class="poster-title">God Mode: Offline Bot FPS</strong>
+              <span class="poster-hook">Noir arena. Smart bots.</span>
+            </span>
+            <span class="poster-cta">Details</span>
+          </span>
+        </button>
       </article>
 
-      <article id="arcade-hub" class="poster" data-game="5" data-track="family" tabindex="0">
-        <img class="shot-a" src="assets/games/arcade-hub-1.webp" alt="8-in-1 Arcade Hub showcase" width="960" height="540">
-        <img class="shot-b" src="assets/games/arcade-hub-2.webp" alt="8-in-1 Arcade Hub rooms" width="960" height="540" loading="lazy">
-        <span class="poster-num" aria-hidden="true">06</span>
-        <div class="poster-foot">
-          <h2>8-in-1 Arcade Hub</h2>
-          <span>Eight 3D rooms. One app.</span>
-        </div>
+      <article id="arcade-hub" class="poster" data-game="5" data-track="family">
+        <button type="button" class="poster-trigger" data-open-game="5">
+          <img class="shot-a" src="assets/games/arcade-hub-1.webp" alt="8-in-1 Arcade Hub showcase" width="960" height="540">
+          <img class="shot-b" src="assets/games/arcade-hub-2.webp" alt="8-in-1 Arcade Hub rooms" width="960" height="540" loading="lazy">
+          <span class="poster-badge">Everyone 3+</span>
+          <span class="poster-foot">
+            <span class="poster-text">
+              <strong class="poster-title">8-in-1 Arcade Hub</strong>
+              <span class="poster-hook">Eight 3D rooms. One app.</span>
+            </span>
+            <span class="poster-cta">Details</span>
+          </span>
+        </button>
       </article>
     </div>
 
-    <!-- SINGLE BOLD STATEMENT BAND (NO 3-CARD SAAS SECTION) -->
-    <section class="manifesto" aria-label="Studio standards">
-      <div class="manifesto-type">
-        <p id="manifesto-line">Offline. 60 fps. Zero forced ads.</p>
+    <!-- COMPACT STUDIO & PUBLISHING STRIP (BOLD + FUNCTIONAL) -->
+    <section id="studio" class="studio-band" aria-labelledby="studio-heading">
+      <div class="studio-copy">
+        <h2 id="studio-heading">Offline. 60 fps. Zero forced ads.</h2>
+        <p>Independent Android game studio in Singapore. Every title runs offline with honest optional rewards.</p>
       </div>
-      <div class="manifesto-switch">
-        <div class="bars" aria-hidden="true">
-          <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i>
-        </div>
-        <button type="button" class="airplane-btn" id="airplane-btn" aria-pressed="false">Cut signal</button>
+      <div class="studio-actions" id="support">
+        <a class="band-btn band-btn-dark" href="mailto:support@greatestdev.dev">Player support</a>
+        <a class="band-btn" href="mailto:support@greatestdev.dev?subject=Publishing%20Enquiry%20-%20GREATESTDEV">Publishing enquiries</a>
       </div>
     </section>
   </main>
 
-  <!-- RAZOR-LEAN COMPLIANCE FOOTER -->
-  <footer id="support" class="foot">
+  <!-- ACCESSIBLE COMPLIANCE FOOTER -->
+  <footer class="foot">
     <a class="brand" href="#top">
       <img class="badge" src="assets/greatestdev-badge.webp" alt="" width="32" height="32" aria-hidden="true">
       <span class="wordmark">GREATESTDEV LLP</span>
@@ -186,10 +214,47 @@
     <span class="foot-addr">UEN T26LL1299C, 60 Paya Lebar Road, #11-22 Paya Lebar Square, Singapore 409051</span>
     <div class="foot-links">
       <a href="mailto:support@greatestdev.dev">support@greatestdev.dev</a>
-      <a href="https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html">Privacy</a>
+      <a href="https://capmeowstr.github.io/greatestmobiledev-legal/privacy-policy.html">Privacy policy</a>
       <a href="app-ads.txt">app-ads.txt</a>
     </div>
   </footer>
+
+  <!-- FUNCTIONAL GAME DETAIL SHEET (MODAL DIALOG WITH SWIPEABLE SHOTS + SPECS + SHARE LINK) -->
+  <dialog class="game-modal" id="game-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-bar">
+        <div class="modal-brand">
+          <img id="modal-icon" src="assets/reel-giants-icon.webp" alt="" width="40" height="40">
+          <div>
+            <h2 id="modal-title">Reel Giants!</h2>
+            <span id="modal-subtitle">Coming soon on Google Play</span>
+          </div>
+        </div>
+        <button type="button" class="close-btn" id="modal-close" aria-label="Close game details">Close</button>
+      </div>
+
+      <div class="modal-viewer" id="modal-viewer">
+        <img id="modal-img" src="assets/games/reel-giants-1.webp" alt="" width="960" height="540">
+        <button type="button" class="viewer-arrow viewer-prev" id="shot-prev" aria-label="Previous screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="viewer-arrow viewer-next" id="shot-next" aria-label="Next screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-thumbs" id="modal-thumbs" role="group" aria-label="Select screenshot"></div>
+
+      <div class="modal-body">
+        <p id="modal-summary"></p>
+        <dl class="modal-specs" id="modal-specs"></dl>
+        <div class="modal-actions">
+          <a class="btn-primary" id="modal-cta" href="mailto:support@greatestdev.dev">Get launch alert</a>
+          <button type="button" class="btn-ghost" id="modal-share">Copy link</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <script src="app.js" defer></script>
 </body>

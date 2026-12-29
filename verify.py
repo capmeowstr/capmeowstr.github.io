@@ -46,12 +46,15 @@ def check(browser, url, device, width, height):
         assert response.ok and response.text().strip() == content, path
     body = page.locator("body").inner_text()
     words = len(body.split())
-    assert words <= 150, f"Too much fluff copy: {words} words (max 150)"
+    assert words <= 180, f"Too much fluff copy: {words} words (max 180)"
     for value in ("GREATESTDEV", "GREATESTDEV LLP", "T26LL1299C", "#11-22 Paya Lebar Square, Singapore", email):
         assert value in body, value
     assert "Grow Wings" not in body, "Parked Grow Wings must not appear on live site"
     for href in (privacy, "mailto:" + email):
         assert page.locator(f'a[href="{href}"]').count(), href
+    # Mobile & desktop nav must stay visible
+    for nav_href in ("#games", "#studio", "#support"):
+        assert page.locator(f'.hud-nav a[href="{nav_href}"]').is_visible(), f"Nav {nav_href} hidden on {device}"
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.fonts.check('700 40px \"Space Grotesk\"')")
     assert page.evaluate("document.fonts.check('500 14px \"IBM Plex Mono\"')")
@@ -61,9 +64,9 @@ def check(browser, url, device, width, height):
     assert favicon.status == 200 and "image/svg+xml" in favicon.headers["content-type"]
     assert page.locator(".brand img.badge").count() == 2
     assert page.locator("article.poster").count() == 6
-    assert page.locator("article.poster h2").all_text_contents() == expected_games
+    assert page.locator(".poster-title").all_text_contents() == expected_games
 
-    # Force eager load check on all images
+    # Force eager load check on all visible images
     page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
     page.wait_for_timeout(300)
     broken_imgs = page.eval_on_selector_all(
@@ -75,24 +78,37 @@ def check(browser, url, device, width, height):
         "[document.documentElement, document.body].every(e => e.scrollWidth <= e.clientWidth && getComputedStyle(e).overflowX === 'clip')"
     )
 
-    # Interactive Stage + Signal-Cut checks
-    page.locator('.cart[data-game="4"]').click()
-    assert page.locator("#stage-title").inner_text() == "God Mode"
-    page.locator('[data-cam="1"]').click()
-    assert "god-mode-2.webp" in page.locator("#stage-img").get_attribute("src")
+    # Functional UX checks: tab switch + filter + detail modal + screenshot switch + deep link
+    page.locator('.game-tab[data-game="4"]').click()
+    assert page.locator("#stage-title").inner_text() == "God Mode: Offline Bot FPS"
+    page.locator("#hero-open-btn").click()
+    assert page.locator("#game-modal").is_visible()
+    assert "#game=god-mode" in page.url
+    assert page.locator("#modal-title").inner_text() == "God Mode: Offline Bot FPS"
+    page.locator("#shot-next").click()
+    assert "god-mode-2.webp" in page.locator("#modal-img").get_attribute("src")
+    if device == "desktop":
+        page.screenshot(path=output / "greatestdev_modal_desktop.png")
+    page.locator("#modal-close").click()
+    assert not page.locator("#game-modal").is_visible()
+
     page.locator('.f-btn[data-filter="teen"]').click()
     assert page.locator("article.poster:visible").count() == 3
     page.locator('.f-btn[data-filter="all"]').click()
     assert page.locator("article.poster:visible").count() == 6
-    page.locator("#airplane-btn").click()
-    assert "No signal" in page.locator("#manifesto-line").inner_text()
-    page.locator("#airplane-btn").click()
-    page.locator('.cart[data-game="0"]').click()
+    page.locator('.game-tab[data-game="0"]').click()
     page.wait_for_timeout(200)
 
     if device != "fold":
-        page.screenshot(path=output / f"greatestdev_bold_{device}.png", full_page=True)
-    print(f"PASS {device} {width}x{height} | words={words} games=6 interactive=OK overflow=0 errors={len(errors)} failures={len(failures)}")
+        page.screenshot(path=output / f"greatestdev_func_{device}.png", full_page=True)
+
+    # Deep-link direct visit test
+    page.goto(url + "#game=the-forge")
+    page.wait_for_timeout(150)
+    assert page.locator("#game-modal").is_visible()
+    assert page.locator("#modal-title").inner_text() == "The Forge: Mythic Blade RPG"
+
+    print(f"PASS {device} {width}x{height} | words={words} games=6 modal+deeplink=OK overflow=0 errors={len(errors)} failures={len(failures)}")
     assert not (errors or exceptions or failures), (errors, exceptions, failures)
     page.close()
 
