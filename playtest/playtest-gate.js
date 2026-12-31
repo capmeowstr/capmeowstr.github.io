@@ -30,7 +30,7 @@
 	}
 
 	function isPortrait() {
-		return window.innerHeight > window.innerWidth;
+		return window.innerHeight >= window.innerWidth;
 	}
 
 	async function enterFullscreenAndLandscape() {
@@ -54,7 +54,7 @@
 		setTimeout(function () {
 			window.dispatchEvent(new Event('resize'));
 			const canvas = document.getElementById('canvas');
-			if (canvas) canvas.focus();
+			if (canvas && !canvas.inert) canvas.focus();
 			updateGate();
 		}, 120);
 	}
@@ -76,7 +76,7 @@
 				position: fixed;
 				inset: 0;
 				z-index: 99999;
-				background: rgba(9, 12, 18, 0.96);
+				background: #090c12;
 				color: #f3f5f8;
 				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 				display: none;
@@ -87,6 +87,30 @@
 				user-select: none;
 				-webkit-user-select: none;
 				touch-action: manipulation;
+			}
+			#pg-clock {
+				position: fixed;
+				top: max(6px, env(safe-area-inset-top));
+				left: 50%;
+				transform: translateX(-50%);
+				z-index: 99998;
+				pointer-events: none;
+				color: white;
+				background: #090c12cf;
+				border-radius: 20px;
+				padding: 4px 9px;
+				font: 600 12px system-ui;
+				font-variant-numeric: tabular-nums;
+			}
+			#${OVERLAY_ID} a.pg-btn {
+				display: block;
+				box-sizing: border-box;
+				text-decoration: none;
+			}
+			#${OVERLAY_ID} a.pg-btn + a { background: #29354b; margin-top: 8px; }
+			@media (max-height: 400px) {
+				#${OVERLAY_ID} .pg-icon { display: none; }
+				#${OVERLAY_ID} .pg-card { padding: 12px; }
 			}
 			#${OVERLAY_ID}.visible {
 				display: flex;
@@ -186,7 +210,7 @@
 		overlay.addEventListener('touchstart', stop, { passive: true });
 		overlay.addEventListener('pointerdown', stop);
 		overlay.addEventListener('click', function (e) {
-			if (canRequestFullscreen()) {
+			if (!finished && canRequestFullscreen()) {
 				e.preventDefault();
 				e.stopPropagation();
 				enterFullscreenAndLandscape();
@@ -197,8 +221,75 @@
 		return overlay;
 	}
 
+	const key = 'demo-ms:' + location.pathname.replace(/index[.]html$/, '');
+	let remaining = 300000;
+	let started = null;
+	let finished = false;
+	let suspended = false;
+	let interval;
+	const clock = document.createElement('div');
+	clock.id = 'pg-clock';
+	clock.hidden = true;
+
 	function updateGate() {
+		if (finished) return;
+		const now = performance.now();
+		if (started !== null) remaining = Math.max(0, remaining - (now - started));
+		let storageError = false;
+		try {
+			const saved = localStorage.getItem(key);
+			if (saved !== null) remaining = Math.min(remaining, Number(saved));
+			if (!Number.isFinite(remaining) || remaining < 0) remaining = 0;
+			if (saved !== String(remaining)) localStorage.setItem(key, String(remaining));
+		} catch {
+			storageError = true;
+		}
+
 		const overlay = ensureOverlay();
+		const canvas = document.getElementById('canvas');
+		const blocked = storageError || remaining === 0 || isPortrait() || !isFullscreen();
+		if (canvas) {
+			canvas.inert = blocked;
+			canvas.style.pointerEvents = blocked ? 'none' : '';
+			if (blocked && document.pointerLockElement) document.exitPointerLock();
+		}
+		const active = !blocked && !document.hidden && !suspended && !document.getElementById('status');
+		started = active ? now : null;
+		clock.hidden = !active;
+		if (active) {
+			const seconds = Math.ceil(remaining / 1000);
+			const label = 'Demo ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+			if (clock.textContent !== label) clock.textContent = label;
+		}
+
+		if (storageError || remaining === 0) {
+			finished = true;
+			clearInterval(interval);
+			const message = storageError
+				? '<h2>Storage Required</h2><p>Allow site storage and reload to track your demo time.</p>'
+				: '<h2>5-Minute Demo Complete</h2><p>This is just a trial! Thanks for trying the 5-minute demo.</p>';
+			overlay.innerHTML = `<div class="pg-card">${message}
+				<a class="pg-btn" href="../">More Demos</a>
+				<a class="pg-btn" href="../../">GreatestDev Home</a></div>`;
+			overlay.classList.add('visible');
+			if (typeof engine !== 'undefined') engine.requestQuit?.();
+			return;
+		}
+		if (!blocked) {
+			if (overlay.classList.contains('visible') && canvas) canvas.focus();
+			overlay.classList.remove('visible');
+			return;
+		}
+		if (!overlay.classList.contains('visible') || overlay.dataset.mode !== gateMode()) showGate();
+	}
+
+	function gateMode() {
+		return [isPortrait(), isFullscreen(), canRequestFullscreen()].join();
+	}
+
+	function showGate() {
+		const overlay = ensureOverlay();
+		overlay.dataset.mode = gateMode();
 		const icon = document.getElementById('pg-icon');
 		const title = document.getElementById('pg-title');
 		const desc = document.getElementById('pg-desc');
@@ -258,7 +349,8 @@
 
 	function init() {
 		injectStyles();
-		ensureOverlay();
+		document.body.appendChild(clock);
+		interval = setInterval(updateGate, 250);
 		updateGate();
 
 		window.addEventListener('resize', updateGate);
@@ -267,8 +359,11 @@
 		});
 		document.addEventListener('fullscreenchange', updateGate);
 		document.addEventListener('webkitfullscreenchange', updateGate);
-		document.addEventListener('visibilitychange', function () {
-			if (!document.hidden) setTimeout(updateGate, 100);
+		document.addEventListener('visibilitychange', updateGate);
+		window.addEventListener('pagehide', () => { suspended = true; updateGate(); });
+		window.addEventListener('pageshow', () => { suspended = false; updateGate(); });
+		window.addEventListener('storage', event => {
+			if (event.key === key && event.newValue === '0') updateGate();
 		});
 	}
 

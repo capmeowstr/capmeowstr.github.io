@@ -4,6 +4,7 @@
   var GAMES = [
     {
       slug: "reel-giants",
+      demo: "reel-giants",
       title: "Reel Giants!",
       rating: "Everyone 3+",
       status: "Coming soon on Android",
@@ -24,6 +25,7 @@
     },
     {
       slug: "cosmic-punch",
+      demo: "cosmic-punch",
       title: "Cosmic Punch!",
       rating: "Everyone 3+",
       status: "Coming soon on Android",
@@ -44,6 +46,7 @@
     },
     {
       slug: "the-forge",
+      demo: "the-forge-rpg",
       title: "The Forge: Mythic Blade RPG",
       rating: "13+ Action RPG",
       status: "Coming soon on Android",
@@ -64,6 +67,7 @@
     },
     {
       slug: "mine-dungeons",
+      demo: "mine-dungeons",
       title: "Mine Dungeons",
       rating: "13+ Action",
       status: "Coming soon on Android",
@@ -84,6 +88,7 @@
     },
     {
       slug: "god-mode",
+      demo: "god-mode-fps",
       title: "God Mode: Offline Bot FPS",
       rating: "13+ FPS",
       status: "Coming soon on Android",
@@ -154,6 +159,9 @@
   var modalSummary = document.getElementById("modal-summary");
   var modalSpecs = document.getElementById("modal-specs");
   var modalCta = document.getElementById("modal-cta");
+  var modalDemo = document.createElement("a");
+  modalDemo.className = "btn-primary";
+  modalDemo.textContent = "Play 5-Min Demo";
   var modalShare = document.getElementById("modal-share");
   var modalClose = document.getElementById("modal-close");
   var shotPrev = document.getElementById("shot-prev");
@@ -235,6 +243,12 @@
       modalThumbs.appendChild(b);
     });
 
+    modalDemo.remove();
+    modalCta.className = g.demo ? "btn-ghost" : "btn-primary";
+    if (g.demo) {
+      modalDemo.href = "./playtest/" + g.demo + "/";
+      modalCta.before(modalDemo);
+    }
     if (g.playUrl) {
       modalCta.href = g.playUrl;
       modalCta.textContent = "Get on Google Play";

@@ -1,4 +1,5 @@
 """Run python verify.py [OUTPUT_DIRECTORY] with Playwright and Chromium/Chrome installed."""
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -53,7 +54,7 @@ def check(browser, url, device, width, height):
     for href in (privacy, "mailto:" + email):
         assert page.locator(f'a[href="{href}"]').count(), href
     # Mobile & desktop nav must stay visible
-    for nav_href in ("#games", "#studio", "#support"):
+    for nav_href in ("#games", "./playtest/", "#studio", "#support"):
         assert page.locator(f'.hud-nav a[href="{nav_href}"]').is_visible(), f"Nav {nav_href} hidden on {device}"
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.fonts.check('700 40px \"Space Grotesk\"')")
@@ -85,6 +86,7 @@ def check(browser, url, device, width, height):
     assert page.locator("#game-modal").is_visible()
     assert "#game=god-mode" in page.url
     assert page.locator("#modal-title").inner_text() == "God Mode: Offline Bot FPS"
+    assert page.get_by_role("link", name="Play 5-Min Demo").get_attribute("href") == "./playtest/god-mode-fps/"
     page.locator("#shot-next").click()
     assert "god-mode-2.webp" in page.locator("#modal-img").get_attribute("src")
     if device == "desktop":
@@ -108,11 +110,32 @@ def check(browser, url, device, width, height):
     assert page.locator("#game-modal").is_visible()
     assert page.locator("#modal-title").inner_text() == "The Forge: Mythic Blade RPG"
 
+    assert page.get_by_role("link", name="Play 5-Min Demo").get_attribute("href") == "./playtest/the-forge-rpg/"
     print(f"PASS {device} {width}x{height} | words={words} games=6 modal+deeplink=OK overflow=0 errors={len(errors)} failures={len(failures)}")
     assert not (errors or exceptions or failures), (errors, exceptions, failures)
     page.close()
 
 
+def check_demos():
+    site = root / "playtest"
+    hub = (site / "index.html").read_text(encoding="utf-8")
+    games = ("reel-giants", "cosmic-punch", "the-forge-rpg", "mine-dungeons", "god-mode-fps",
+             "midnight-cue", "cyber-blade-ball", "relicbound", "vault-to-void")
+    for slug in games:
+        folder = site / slug
+        assert f'href="./{slug}/"' in hub, slug
+        html = (folder / "index.html").read_text(encoding="utf-8")
+        assert '../playtest-gate.js' in html and 'manifest.webmanifest' in html, slug
+        manifest = json.loads((folder / "manifest.webmanifest").read_text(encoding="utf-8-sig"))
+        assert manifest["display"] == "fullscreen" and manifest["orientation"] == "landscape", slug
+        for ext in ("wasm", "pck", "js"):
+            assert (folder / f"index.{ext}").stat().st_size > 0, slug
+    sizes = {f: f.stat().st_size for f in site.rglob("*") if f.is_file()}
+    assert max(sizes.values()) < 100_000_000, max(sizes, key=sizes.get)
+    print(f"PASS {len(games)} demo bundles | total {sum(sizes.values()) / 1e6:.2f} MB | largest {max(sizes.values()) / 1e6:.2f} MB")
+
+
+check_demos()
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=root)) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as playwright:

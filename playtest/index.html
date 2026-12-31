@@ -1,101 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>GreatestDev — iPhone Playtest Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5-Minute Demos | GreatestDev</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
   <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100svh;
-      background: #0d1017;
-      color: #f3f5f8;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-    main {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    h1 { font-size: 24px; letter-spacing: -0.02em; }
-    p.sub { color: #9aa4b2; font-size: 14px; line-height: 1.45; margin-bottom: 6px; }
-    a.card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      color: inherit;
-      background: #171c26;
-      border: 1px solid #273042;
-      border-radius: 16px;
-      padding: 18px 20px;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-    a.card:active { transform: scale(0.98); border-color: #60a5fa; }
-    .title { font-size: 17px; font-weight: 600; }
-    .meta { font-size: 13px; color: #9aa4b2; margin-top: 3px; }
-    .go {
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: #2563eb;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .tip {
-      margin-top: 8px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #121722;
-      border: 1px solid #222a38;
-      color: #9aa4b2;
-      font-size: 13px;
-      line-height: 1.45;
-    }
+    main { max-width: 1080px; margin: auto; padding: clamp(20px, 5vw, 64px) 18px; }
+    main > a, nav span { color: var(--accent); font-weight: 700; }
+    h1 { font-size: clamp(34px, 6vw, 64px); letter-spacing: -.045em; margin: 36px 0 8px; }
+    p { color: #bac4d4; line-height: 1.5; }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px; margin: 24px 0; }
+    nav a { display: flex; align-items: center; gap: 14px; padding: 16px; font-size: 18px; font-weight: 700;
+      background: #171c26; border: 1px solid #303744; border-radius: 16px; }
+    nav a:hover, nav a:focus-visible { border-color: var(--accent); background: #202734; }
+    nav img { border-radius: 12px; flex: none; object-fit: cover; }
+    nav span { margin-left: auto; font-size: 26px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Playtest Builds</h1>
-    <p class="sub">Tap any game below to play directly in iPhone Safari (no install needed).</p>
-
-    <a class="card" href="./mine-dungeons/">
-      <div>
-        <div class="title">Mine Dungeons</div>
-        <div class="meta">Tap to play · WebGL</div>
-      </div>
-      <span class="go">Play</span>
-    </a>
-
-    <a class="card" href="./midnight-cue/">
-      <div>
-        <div class="title">Midnight Cue</div>
-        <div class="meta">8-Ball Pool · WebGL</div>
-      </div>
-      <span class="go">Play</span>
-    </a>
-
-    <a class="card" href="./reel-giants/">
-      <div>
-        <div class="title">Reel Giants!</div>
-        <div class="meta">Fishing · WebGL</div>
-      </div>
-      <span class="go">Play</span>
-    </a>
-
-    <div class="tip">
-      <strong>iPhone tip:</strong> Rotate sideways for landscape games, and tap <strong>Share → Add to Home Screen</strong> for full-screen mode.
-    </div>
+    <a href="../">&larr; GreatestDev</a>
+    <h1>5-Minute Demos</h1>
+    <p>Each game gives you five minutes of play. Turn sideways and enter full screen to start.</p>
+    <nav aria-label="Game demos">
+      <a href="./reel-giants/"><img src="./reel-giants/index.apple-touch-icon.png" alt="" width="60" height="60">Reel Giants!<span aria-hidden="true">&rsaquo;</span></a>
+      <a href="./cosmic-punch/"><img src="./cosmic-punch/index.apple-touch-icon.png" alt="" width="60" height="60">Cosmic Punch!<span aria-hidden="true">&rsaquo;</span></a>
+      <a href="./the-forge-rpg/"><img src="./the-forge-rpg/index.apple-touch-icon.png" alt="" width="60" height="60">The Forge: Mythic Blade RPG<span aria-hidden="true">&rsaquo;</span></a>
+      <a href="./mine-dungeons/"><img src="./mine-dungeons/index.apple-touch-icon.png" alt="" width="60" height="60">Mine Dungeons<span aria-hidden="true">&rsaquo;</span></a>
+      <a href="./god-mode-fps/"><img src="./god-mode-fps/index.apple-touch-icon.png" alt="" width="60" height="60">God Mode: Offline FPS<span aria-hidden="true">&rsaquo;</span></a>
+      <a href="./midnight-cue/"><img src="./midnight-cue/index.apple-touch-icon.png" alt="" width="60" height="60">Midnight Cue<span aria-hidden="true">&rsaquo;</span></a>
+      <a href="./cyber-blade-ball/"><img src="./cyber-blade-ball/index.apple-touch-icon.png" alt="" width="60" height="60">Cyber Blade Ball<span aria-hidden="true">&rsaquo;</span></a>
+      <a href="./relicbound/"><img src="./relicbound/index.apple-touch-icon.png" alt="" width="60" height="60">Relicbound<span aria-hidden="true">&rsaquo;</span></a>
+      <a href="./vault-to-void/"><img src="./vault-to-void/index.apple-touch-icon.png" alt="" width="60" height="60">Vault to Void!<span aria-hidden="true">&rsaquo;</span></a>
+    </nav>
+    <p>On iPhone, open a game in Safari, tap Share &rarr; Add to Home Screen, then launch it from there.</p>
   </main>
 </body>
 </html>
